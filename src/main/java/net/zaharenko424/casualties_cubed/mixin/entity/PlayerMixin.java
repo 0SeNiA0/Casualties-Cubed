@@ -3,10 +3,14 @@ package net.zaharenko424.casualties_cubed.mixin.entity;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.mojang.authlib.GameProfile;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
+import net.minecraft.world.level.Level;
+import net.zaharenko424.casualties_cubed.PlayerAwareFoodData;
 import net.zaharenko424.casualties_cubed.PlayerHealthProvider;
 import net.zaharenko424.casualties_cubed.compat.prototype_physics.PhysicsUtil;
 import net.zaharenko424.casualties_cubed.config.ServerConfig;
@@ -23,6 +27,14 @@ public abstract class PlayerMixin {
 
     @Shadow
     protected boolean wasUnderwater;
+
+    @Shadow
+    protected FoodData foodData;
+
+    @Inject(at = @At("RETURN"), method = "<init>")
+    private void initFoodData(Level level, BlockPos pos, float yRot, GameProfile gameProfile, CallbackInfo ci) {
+        PlayerAwareFoodData.ccu$setPlayer(foodData, (Player) (Object) this);
+    }
 
     @Inject(method = "updatePlayerPose", at = @At("HEAD"), cancellable = true)
     private void forceLaydownPose(CallbackInfo ci) {
