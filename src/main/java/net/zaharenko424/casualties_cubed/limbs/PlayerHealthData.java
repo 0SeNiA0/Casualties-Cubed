@@ -1487,7 +1487,10 @@ public class PlayerHealthData {
         }
 
         if (player.tickCount % 20 == 0) {
-            temperature = Mth.lerp(0.003f / totalInsulation(), temperature, getAmbientTemperature(player));//gravel lands biome temp at start 17 (envTemp)
+            float ambientTemp = getAmbientTemperature(player);//gravel lands biome temp at start 17 (envTemp)
+            if (player.hasEffect(MobEffects.FIRE_RESISTANCE)) ambientTemp = Math.min(38, ambientTemp);
+
+            temperature = Mth.lerp(0.003f / totalInsulation(), temperature, ambientTemp);
 
             float mul = 1 - Mth.clamp(0.3f - energy * 0.01f, 0, 1);
             if (painkillers.currentOpiateReception() > 0) {
