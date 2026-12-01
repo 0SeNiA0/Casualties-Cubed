@@ -316,7 +316,7 @@ public class PlayerHealthData {
     }
 
     public void bloodVolume(float liters) {
-        bloodVolume = liters;
+        bloodVolume = Mth.clamp(liters, 0, 5);
     }
 
     public float consciousness() {

@@ -41,6 +41,12 @@ import java.util.concurrent.ConcurrentHashMap;
 @Mod.EventBusSubscriber
 public class HitboxEvents {
 
+    private static final ResourceKey<DamageType> BM_RITUAL = key("bloodmagic", "ritual");
+    private static final ResourceKey<DamageType> CREATE_CRUSH = key("create", "crush");
+    private static final ResourceKey<DamageType> CREATE_ROLLER = key("create", "mechanical_roller");
+    private static final ResourceKey<DamageType> CREATE_RUN_OVER = key("create", "run_over");
+
+
     private static final Map<UUID, DamageContext> contextMap = new ConcurrentHashMap<>();
 
     private static class DamageContext {
@@ -183,6 +189,23 @@ public class HitboxEvents {
             handleMagicDamage(data, damageamount, (ServerPlayer) player);
             event.setAmount(0);
             return;
+        } else if (src.is(CREATE_CRUSH) || src.is(CREATE_ROLLER) || src.is(CREATE_RUN_OVER)) {
+            List<Limb> limbs = new ArrayList<>();
+            for (Limb limb : Limb.values()) {
+                if (!data.isAmputated(limb)) limbs.add(limb);
+            }
+            handleBluntDamage(data, damageamount, player, Util.getRandom(limbs, player.getRandom()));
+            event.setAmount(0);
+            return;
+        } else if (src.is(BM_RITUAL)) {
+            List<Limb> limbs = Util.shuffledCopy(new Limb[] {Limb.RIGHT_HAND, Limb.LOWER_RIGHT_ARM, Limb.LEFT_HAND, Limb.LOWER_LEFT_ARM}, player.getRandom());
+            for (Limb limb : limbs) {
+                if (data.isAmputated(limb)) continue;
+                handleMeleeDamage(data, limb, damageamount, player);
+                break;
+            }
+            data.bloodVolume(data.bloodVolume() - 0.25f);
+            return;
         } else if (src.is(DamageTypeTags.IS_FIRE)) {
             handleFireDamage(data, damageamount, player);
             event.setAmount(0);
@@ -207,6 +230,13 @@ public class HitboxEvents {
                 event.setAmount(0);
                 return;
             }
+        }
+
+        if (src.is(DamageTypes.LIGHTNING_BOLT)) {
+            float fibrillationDiff = player.getRandom().nextFloat() * 80 - 40;
+            float fibrillation = data.fibrillationProgress() + fibrillationDiff;
+            if (fibrillation < 0) fibrillation *= -0.5f;
+            data.fibrillationProgress(fibrillation);
         }
 
         handleRandomDamage(data, damageamount, player);
@@ -600,25 +630,30 @@ public class HitboxEvents {
     }
 
     public static void handleMeleeDamage(PlayerHealthData data, HitSector hitSector, float damage, Player player) {
-        data.adrenaline(Math.max(data.adrenaline(), damage * 2));
         RandomSource random = player.getRandom();
         List<Limb> limbList = hitSector.limbs;
         Limb randomLimb = limbList.get(random.nextInt(limbList.size()));
-        LimbStatistics stats = data.getLimb(randomLimb);
-        damage = applyLocationalArmor(randomLimb, damage, player, false, true, false, false);
+        handleMeleeDamage(data, randomLimb, damage, player);
+    }
 
-        applyConcussion(data, randomLimb, damage);
-        data.applyMuscleDamage(randomLimb, (float) (damage * (Math.random() / 2f + 0.5f)), player);
+    public static void handleMeleeDamage(PlayerHealthData data, Limb limb, float damage, Player player) {
+        data.adrenaline(Math.max(data.adrenaline(), damage * 2));
+        RandomSource random = player.getRandom();
+        LimbStatistics stats = data.getLimb(limb);
+        damage = applyLocationalArmor(limb, damage, player, false, true, false, false);
+
+        applyConcussion(data, limb, damage);
+        data.applyMuscleDamage(limb, (float) (damage * (Math.random() / 2f + 0.5f)), player);
         stats.addPain(data.painFromDamage(damage));
-        data.applySkinDamage(randomLimb, (float) (damage * (Math.random() / 2f + 0.5f)));
-        data.applyBleedDamage(randomLimb, damage * 0.9f, player);
+        data.applySkinDamage(limb, (float) (damage * (Math.random() / 2f + 0.5f)));
+        data.applyBleedDamage(limb, damage * 0.9f, player);
 
-        if ((randomLimb == Limb.THORAX || randomLimb == Limb.ABDOMEN) && (damage > 6 || random.nextFloat() < damage / 6)) {
+        if ((limb == Limb.THORAX || limb == Limb.ABDOMEN) && (damage > 6 || random.nextFloat() < damage / 6)) {
             data.internalBleeding(data.internalBleeding() + net.zaharenko424.casualties_cubed.util.Util.CUBloodPointsToL(.5f + random.nextFloat()) * Math.max(damage - 6, 1));
         }
 
-        hurtArmor(randomLimb, player, damage);
-        handleAmputation(data, randomLimb, stats, damage, 15 + 5 + 10, player);
+        hurtArmor(limb, player, damage);
+        handleAmputation(data, limb, stats, damage, 15 + 5 + 10, player);
     }
 
     public static void handleRandomDamage(PlayerHealthData data, float damage, Player player) {
@@ -798,11 +833,15 @@ public class HitboxEvents {
         return direct instanceof Projectile;
     }
 
-    static final ResourceKey<DamageType> CBCproj = ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath("createbigcannons", "cannon_projectile"));
-    static final ResourceKey<DamageType> CBCprojbig = ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath("createbigcannons", "big_cannon_projectile"));
-    static final ResourceKey<DamageType> CBCmg = ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath("createbigcannons", "machine_gun_fire"));
-    static final ResourceKey<DamageType> CBCmgwat = ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath("createbigcannons", "machine_gun_fire_in_water"));
-    static final ResourceKey<DamageType> CBCtraff = ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath("createbigcannons", "traffic_cone"));
-    static final ResourceKey<DamageType> CBCshrap = ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath("createbigcannons", "shrapnel"));
-    static final ResourceKey<DamageType> CBCgrape = ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath("createbigcannons", "grapeshot"));
+    static final ResourceKey<DamageType> CBCproj = key("createbigcannons", "cannon_projectile");
+    static final ResourceKey<DamageType> CBCprojbig = key("createbigcannons", "big_cannon_projectile");
+    static final ResourceKey<DamageType> CBCmg = key("createbigcannons", "machine_gun_fire");
+    static final ResourceKey<DamageType> CBCmgwat = key("createbigcannons", "machine_gun_fire_in_water");
+    static final ResourceKey<DamageType> CBCtraff = key("createbigcannons", "traffic_cone");
+    static final ResourceKey<DamageType> CBCshrap = key("createbigcannons", "shrapnel");
+    static final ResourceKey<DamageType> CBCgrape = key("createbigcannons", "grapeshot");
+
+    static ResourceKey<DamageType> key(String namespace, String path) {
+        return ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(namespace, path));
+    }
 }
