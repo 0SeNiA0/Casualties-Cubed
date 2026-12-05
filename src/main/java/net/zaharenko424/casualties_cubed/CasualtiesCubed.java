@@ -43,6 +43,7 @@ public class CasualtiesCubed {
         ModSounds.register(modEventBus);
         ModParticles.register(modEventBus);
         LootFunctionRegistry.LOOT_FUNCTIONS.register(modEventBus);
+        LootFunctionRegistry.LOOT_ENTRY.register(modEventBus);
         TimedEffectRegistry.TIMED_EFFECTS.register(modEventBus);
 
         context.registerConfig(ModConfig.Type.SERVER, ServerConfig.SPEC);

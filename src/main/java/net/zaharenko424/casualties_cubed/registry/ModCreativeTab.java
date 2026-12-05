@@ -136,7 +136,7 @@ public class ModCreativeTab {
 
 
                         output.accept(EXPIE_PLUSHY.get());
-                        output.accept(SimpleEarProtection.get());
+                        output.accept(SIMPLE_EAR_PROTECTION.get());
                     })
                     .build()
     );

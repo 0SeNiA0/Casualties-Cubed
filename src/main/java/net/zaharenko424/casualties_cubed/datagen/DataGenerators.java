@@ -10,7 +10,6 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.zaharenko424.casualties_cubed.CasualtiesCubed;
 import net.zaharenko424.casualties_cubed.datagen.lang.ENLanguageProvider;
-import net.zaharenko424.casualties_cubed.datagen.worldgen.ModWorldGenProvider;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -24,7 +23,7 @@ public class DataGenerators {
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
 
-        generator.addProvider(event.includeServer(), new ModWorldGenProvider(output, lookupProvider));
+        generator.addProvider(event.includeServer(), new DatapackEntriesProvider(output, lookupProvider));
         generator.addProvider(event.includeServer(), new ModGlobaLootModifiersProvider(output));
 
         generator.addProvider(event.includeServer(), ModLootTableProvider.create(output));

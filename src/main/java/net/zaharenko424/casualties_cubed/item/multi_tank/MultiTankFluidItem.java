@@ -111,9 +111,17 @@ public class MultiTankFluidItem extends Item {
         return withFluid(fluid, getCapacity());
     }
 
+    public ItemStack withFluid(Fluid fluid) {
+        return withFluid(fluid, getCapacity());
+    }
+
     public ItemStack withFluid(RegistryObject<? extends Fluid> fluid, int ml) {
+        return withFluid(fluid.get(), ml);
+    }
+
+    public ItemStack withFluid(Fluid fluid, int ml) {
         ItemStack stack = new ItemStack(this);
-        MultiTankHelper.addFluid(stack, ml, new FluidStack(fluid.get(), ml));
+        MultiTankHelper.addFluid(stack, ml, new FluidStack(fluid, ml));
         return stack;
     }
 

@@ -189,6 +189,8 @@ dependencies {
 
     runtimeOnly(fg.deobf("curse.maven:prototype-physics-1380559:7206624"))
 
+    //implementation fg.deobf("curse.maven:mantle-74924:7414488")
+    //implementation fg.deobf("curse.maven:tinkers-construct-74072:7449219")
 
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
