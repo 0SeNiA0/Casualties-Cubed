@@ -42,7 +42,7 @@ public class BloodBagItem extends AutoInjectorItem implements FluidTint {
 
     @Override
     public int defTint() {
-        return 2143865032;
+        return 0;
     }
 
     @Override

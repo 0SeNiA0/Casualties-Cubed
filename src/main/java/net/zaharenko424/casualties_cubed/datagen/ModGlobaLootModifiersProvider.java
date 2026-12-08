@@ -94,7 +94,7 @@ public class ModGlobaLootModifiersProvider extends GlobalLootModifierProvider {
                 new LootItemCondition[] {
                         LootItemRandomChanceCondition.randomChance(0.04f*sanityScale).build()
                 },       // no extra conditions
-                ModItems.BONE_WELDER.get()
+                ModItems.BONE_WELDING_TOOL.get()
         ));
         add("add_medsuture", new AddFilledToChestsModifier(
                 new LootItemCondition[] {
@@ -159,7 +159,7 @@ public class ModGlobaLootModifiersProvider extends GlobalLootModifierProvider {
                 new LootItemCondition[] {
                         LootItemRandomChanceCondition.randomChance(0.075f * sanityScale).build()
                 },
-                ModItems.ANTISEPTIC_SPRAY.get()
+                ModItems.ANTISEPTIC_BOTTLE.get()
         ));
 
         add("add_relief_cream", new AddFilledToChestsModifier(
@@ -187,70 +187,70 @@ public class ModGlobaLootModifiersProvider extends GlobalLootModifierProvider {
                 new LootItemCondition[] {
                         LootItemRandomChanceCondition.randomChance(0.07f * sanityScale).build()
                 },
-                ModItems.PAINKILLERS_PILLS.get()
+                ModItems.PAINKILLER_BOTTLE.get()
         ));
 
         add("add_antibiotics", new AddFilledToChestsModifier(
                 new LootItemCondition[] {
                         LootItemRandomChanceCondition.randomChance(0.06f * sanityScale).build()
                 },
-                ModItems.ANTIBIOTICS_PILLS.get()
+                ModItems.ANTIBIOTICS_BOTTLE.get()
         ));
 
         add("add_ceftriaxone", new AddFilledToChestsModifier(
                 new LootItemCondition[] {
                         LootItemRandomChanceCondition.randomChance(0.05f * sanityScale).build()
                 },
-                ModItems.CEFTRIAXONE_VIAL.get()
+                ModItems.CEFTRIAXONE_SYRINGE.get()
         ));
 
         add("add_naloxone", new AddFilledToChestsModifier(
                 new LootItemCondition[] {
                         LootItemRandomChanceCondition.randomChance(0.04f * sanityScale).build()
                 },
-                ModItems.NALOXONE_VIAL.get()
+                ModItems.NALOXONE_SYRINGE.get()
         ));
 
         add("add_procoagulant", new AddFilledToChestsModifier(
                 new LootItemCondition[] {
                         LootItemRandomChanceCondition.randomChance(0.04f * sanityScale).build()
                 },
-                ModItems.PROCOAGULANT_INJECTOR.get()
+                ModItems.PROCOAGULANT_SYRINGE.get()
         ));
 
         add("add_streptokinase", new AddFilledToChestsModifier(
                 new LootItemCondition[] {
                         LootItemRandomChanceCondition.randomChance(0.03f * sanityScale).build()
                 },
-                ModItems.STREPTOKINASE_INJECTOR.get()
+                ModItems.STREPTOKINASE_SYRINGE.get()
         ));
 
         add("add_antiserum", new AddFilledToChestsModifier(
                 new LootItemCondition[] {
                         LootItemRandomChanceCondition.randomChance(0.03f * sanityScale).build()
                 },
-                ModItems.ANTISERUM_INJECTOR.get()
+                ModItems.ANTISERUM_SYRINGE.get()
         ));
 
         add("add_morphine", new AddFilledToChestsModifier(
                 new LootItemCondition[] {
                         LootItemRandomChanceCondition.randomChance(0.03f * sanityScale).build()
                 },
-                ModItems.MORPHINE_VIAL.get()
+                ModItems.MORPHINE_SYRINGE.get()
         ));
 
         add("add_opium", new AddFilledToChestsModifier(
                 new LootItemCondition[] {
                         LootItemRandomChanceCondition.randomChance(0.02f * sanityScale).build()
                 },
-                ModItems.OPIUM_VIAL.get()
+                ModItems.OPIUM_SYRINGE.get()
         ));
 
         add("add_fentanyl", new AddFilledToChestsModifier(
                 new LootItemCondition[] {
                         LootItemRandomChanceCondition.randomChance(0.01f * sanityScale).build()
                 },
-                ModItems.FENTANYL_VIAL.get()
+                ModItems.FENTANYL_SYRINGE.get()
         ));
 
         add("add_heroin", new AddFilledToChestsModifier(
@@ -264,7 +264,7 @@ public class ModGlobaLootModifiersProvider extends GlobalLootModifierProvider {
                 new LootItemCondition[] {
                         LootItemRandomChanceCondition.randomChance(0.0075f * sanityScale).build()
                 },
-                ModItems.BRAIN_GROW_PILLS.get()
+                ModItems.BRAINGROW_BOTTLE.get()
         ));
 
         add("add_experimental_treatment", new AddFilledToChestsModifier(

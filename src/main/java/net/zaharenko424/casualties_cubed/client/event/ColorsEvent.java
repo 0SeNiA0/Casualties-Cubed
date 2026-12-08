@@ -30,16 +30,7 @@ public class ColorsEvent {
                     return 0xFFFFFFFF; // white = no tint
                 },
                 ModItems.MEDICINE_VIAL.get(),
-                ModItems.WATER_BOTTLE.get(),
                 ModItems.AUTO_INJECTOR.get(),
-                ModItems.PROCOAGULANT_INJECTOR.get(),
-                ModItems.STREPTOKINASE_INJECTOR.get(),
-                ModItems.CEFTRIAXONE_VIAL.get(),
-                ModItems.FENTANYL_VIAL.get(),
-                ModItems.MORPHINE_VIAL.get(),
-                ModItems.NALOXONE_VIAL.get(),
-                ModItems.OPIUM_VIAL.get(),
-                ModItems.ANTISERUM_INJECTOR.get(),
                 ModItems.PILL_BOTTLE.get()
         );
 
@@ -47,6 +38,8 @@ public class ColorsEvent {
             if (stack.getItem() instanceof FluidTint fluidTint) return fluidTint.getColor(stack, tintIndex);
 
             return -1;
-        }, ModItems.WATER_JUG.get(), ModItems.BLOOD_BAG.get());
+        }, ModItems.HEROIN_SYRINGE.get(), ModItems.SODIUM_NITROPRUSSIDE_BOTTLE.get(), ModItems.ANTISERUM_SYRINGE.get(),
+                ModItems.STREPTOKINASE_SYRINGE.get(), ModItems.WATER_BOTTLE.get(), ModItems.WATER_JUG.get(),
+                ModItems.SODA_BOTTLE.get(), ModItems.LEMONADE_JAR.get(), ModItems.ICED_TEA_BOTTLE.get(), ModItems.BLOOD_BAG.get());
     }
 }

@@ -7,10 +7,13 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.EmptyLootItem;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
 import net.minecraft.world.level.storage.loot.entries.LootTableReference;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraftforge.registries.RegistryObject;
 import net.zaharenko424.casualties_cubed.CasualtiesCubed;
+import net.zaharenko424.casualties_cubed.item.multi_tank.MultiTankFluidItem;
 import net.zaharenko424.casualties_cubed.loot.DefFilledFluidContainer;
 import net.zaharenko424.casualties_cubed.loot.FilledFluidContainer;
 import net.zaharenko424.casualties_cubed.registry.ModFluids;
@@ -43,28 +46,28 @@ public class StructureLoot implements LootTableSubProvider {
         ));
 
         output.accept(DRUG, LootTable.lootTable().withPool(LootPool.lootPool()
-                .add(DefFilledFluidContainer.defFilled(ModItems.OPIUM_VIAL.get()))
-                .add(DefFilledFluidContainer.defFilled(ModItems.MORPHINE_VIAL.get()))
-                .add(DefFilledFluidContainer.defFilled(ModItems.FENTANYL_VIAL.get()))
-                .add(DefFilledFluidContainer.defFilled(ModItems.HEROIN_SYRINGE.get()))
-                .add(DefFilledFluidContainer.defFilled(ModItems.PAINKILLERS_PILLS.get()))
-                .add(DefFilledFluidContainer.defFilled(ModItems.NALOXONE_VIAL.get()))
-                .add(FilledFluidContainer.filled(ModItems.MEDICINE_VIAL.get(), ModFluids.NALTREXONE))
-                .add(FilledFluidContainer.filled(ModItems.MEDICINE_VIAL.get(), ModFluids.SODIUM_NITROPRUSSIDE))
-                .add(FilledFluidContainer.filled(ModItems.MEDICINE_VIAL.get(), ModFluids.VASOPRESSIN))
-                .add(FilledFluidContainer.filled(ModItems.MEDICINE_VIAL.get(), ModFluids.AMIODARONE))
-                .add(DefFilledFluidContainer.defFilled(ModItems.CEFTRIAXONE_VIAL.get()))
-                //keratin booster
-                .add(FilledFluidContainer.filled(ModItems.PILL_BOTTLE.get(), ModFluids.ANTIDEPRESSANTS))
-                .add(DefFilledFluidContainer.defFilled(ModItems.ANTIBIOTICS_PILLS.get()))
-                //.add(DefFilledFluidContainer.create(ModItems.))//mindwipe 30 mw 30 morphine
-                .add(DefFilledFluidContainer.defFilled(ModItems.ANTISERUM_INJECTOR.get()))
-                .add(FilledFluidContainer.filled(ModItems.MEDICINE_VIAL.get(), ModFluids.ANTIRAD))
-                .add(FilledFluidContainer.filled(ModItems.PILL_BOTTLE.get(), ModFluids.SLEEPING_PILLS))
-                .add(DefFilledFluidContainer.defFilled(ModItems.PROCOAGULANT_INJECTOR.get()))
-                .add(DefFilledFluidContainer.defFilled(ModItems.COMBAT_PEN.get()))
+                .add(defFilled(ModItems.OPIUM_SYRINGE))
+                .add(defFilled(ModItems.MORPHINE_SYRINGE))
+                .add(defFilled(ModItems.FENTANYL_SYRINGE))
+                .add(defFilled(ModItems.HEROIN_SYRINGE))
+                .add(defFilled(ModItems.PAINKILLER_BOTTLE))
+                .add(defFilled(ModItems.NALOXONE_SYRINGE))
+                .add(defFilled(ModItems.NALTREXONE_BOTTLE))
+                .add(defFilled(ModItems.SODIUM_NITROPRUSSIDE_BOTTLE))
+                .add(defFilled(ModItems.VASOPRESSIN_BOTTLE))
+                .add(defFilled(ModItems.AMIODARONE_BOTTLE))
+                .add(defFilled(ModItems.CEFTRIAXONE_SYRINGE))
+                .add(defFilled(ModItems.KERATIN_BOOSTER))
+                .add(defFilled(ModItems.ANTIDEPRESSANT_BOTTLE))
+                .add(defFilled(ModItems.ANTIBIOTICS_BOTTLE))
+                .add(defFilled(ModItems.MINDWIPE))
+                .add(defFilled(ModItems.ANTISERUM_SYRINGE))
+                .add(defFilled(ModItems.ANTIRAD_BOTTLE))
+                .add(defFilled(ModItems.SLEEPING_PILLS))
+                .add(defFilled(ModItems.PROCOAGULANT_SYRINGE))
+                .add(defFilled(ModItems.COMBAT_PEN))
                 //clotting mush
-                .add(DefFilledFluidContainer.defFilled(ModItems.STREPTOKINASE_INJECTOR.get()))
+                .add(defFilled(ModItems.STREPTOKINASE_SYRINGE))
         ));
 
         output.accept(FOOD, LootTable.lootTable().withPool(LootPool.lootPool()
@@ -81,7 +84,7 @@ public class StructureLoot implements LootTableSubProvider {
                 //pemmican
                 .add(LootItem.lootTableItem(Items.COOKIE).apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3))))
                 .add(LootItem.lootTableItem(Items.BAKED_POTATO))//chips
-                .add(LootItem.lootTableItem(Items.MUSHROOM_STEW))//cereal
+                .add(defFilled(ModItems.BOWL_OF_CEREAL))
                 //dogfood
                 //hard candy (jawbreaker?)
                 .add(LootItem.lootTableItem(Items.PORKCHOP))//flesh chunk
@@ -89,7 +92,7 @@ public class StructureLoot implements LootTableSubProvider {
                 //chocolate bar
                 .add(LootItem.lootTableItem(Items.RABBIT_STEW))//paprikash
                 //nondescript can
-                //ketchup
+                .add(defFilled(ModItems.KETCHUP_BOTTLE))
                 //nutrient bar
                 .add(LootItem.lootTableItem(Items.ROTTEN_FLESH))//expie flesh
                 .add(LootItem.lootTableItem(Items.BEEF))//animal flesh
@@ -107,12 +110,12 @@ public class StructureLoot implements LootTableSubProvider {
                 .add(LootItem.lootTableItem(ModItems.OLD_RAG.get()))
                 .add(LootItem.lootTableItem(ModItems.STERILIZED_DRESSING.get()))
                 .add(LootItem.lootTableItem(ModItems.PLASTIC_DRESSING.get()))
-                .add(DefFilledFluidContainer.defFilled(ModItems.RELIEF_CREAM_BOTTLE.get()))
-                .add(DefFilledFluidContainer.defFilled(ModItems.WOUND_GLUE_SPRAY.get()))
-                .add(LootItem.lootTableItem(ModItems.BONE_WELDER.get()))
-                .add(DefFilledFluidContainer.defFilled(ModItems.MAKESHIFT_LRD.get()))
-                .add(DefFilledFluidContainer.defFilled(ModItems.LRD.get()))
-                .add(DefFilledFluidContainer.defFilled(ModItems.BRAIN_GROW_PILLS.get()))
+                .add(defFilled(ModItems.RELIEF_CREAM_BOTTLE))
+                .add(defFilled(ModItems.WOUND_GLUE))
+                .add(LootItem.lootTableItem(ModItems.BONE_WELDING_TOOL.get()))
+                .add(defFilled(ModItems.MAKESHIFT_LRD))
+                .add(defFilled(ModItems.LRD))
+                .add(defFilled(ModItems.BRAINGROW_BOTTLE))
                 .add(LootItem.lootTableItem(ModItems.AUTO_PUMP.get()))
                 .add(LootItem.lootTableItem(ModItems.SPLINT.get()))
                 .add(LootItem.lootTableItem(ModItems.CHEST_DRAIN.get()))
@@ -120,13 +123,11 @@ public class StructureLoot implements LootTableSubProvider {
                 .add(LootItem.lootTableItem(ModItems.HEAT_PACK.get()))
                 .add(LootItem.lootTableItem(ModItems.TWEEZERS.get()))
                 .add(FilledFluidContainer.filled(ModItems.BLOOD_BAG.get(), ModFluids.YELLOW_BLOOD))
-                .add(DefFilledFluidContainer.defFilled(ModItems.IV_BAG.get()))
+                .add(defFilled(ModItems.IV_BAG))
                 .add(FilledFluidContainer.filled(ModItems.IV_BAG.get(), ModFluids.RINGER_SOLUTION))
-                .add(LootItem.lootTableItem(ModItems.ALGINATE_DRESSING.get()))
                 .add(FilledFluidContainer.filled(ModItems.BLOOD_BAG.get(), ModFluids.RED_BLOOD))
-                .add(DefFilledFluidContainer.defFilled(ModItems.ANTISEPTIC_SPRAY.get()))
-                .add(DefFilledFluidContainer.defFilled(ModItems.BLEACH_JUG.get()))
-                .add(LootItem.lootTableItem(ModItems.ALGINATE_DRESSING.get()))
+                .add(defFilled(ModItems.ANTISEPTIC_BOTTLE))
+                .add(defFilled(ModItems.BLEACH_JUG))
         ));
 
         output.accept(TOOL, LootTable.lootTable().withPool(LootPool.lootPool()//tmp, add tools & weapons from CU?
@@ -145,23 +146,25 @@ public class StructureLoot implements LootTableSubProvider {
                 //lots missing
                 .add(LootItem.lootTableItem(Items.FLINT_AND_STEEL))
                 .add(LootItem.lootTableItem(Items.TORCH))
+
+
+                .add(LootItem.lootTableItem(ModItems.SIMPLE_EAR_PROTECTION.get()))
         ));
 
         output.accept(WATER, LootTable.lootTable().withPool(LootPool.lootPool()
-                .add(DefFilledFluidContainer.defFilled(ModItems.WATER_BOTTLE.get()))
-                //milk
-                //choco milk
-                .add(DefFilledFluidContainer.defFilled(ModItems.WATER_JUG.get()))
-                //energy
-                //coffee
-                //soup
-                //soda can
-                //apple juice
-                //lemonade
-                //ice tea
-                //soda bottle
-                //
-                .add(DefFilledFluidContainer.defFilled(ModItems.ALCOHOL_BOTTLE.get()))
+                .add(defFilled(ModItems.WATER_BOTTLE))
+                .add(defFilled(ModItems.MILK_CARTON))
+                .add(defFilled(ModItems.CHOCO_MILK_BOTTLE))
+                .add(defFilled(ModItems.WATER_JUG))
+                .add(defFilled(ModItems.ENERGY_DRINK_CAN))
+                .add(defFilled(ModItems.COFFEE_CUP))
+                .add(defFilled(ModItems.SOUP_BOWL))
+                .add(defFilled(ModItems.SODA_CAN))
+                .add(defFilled(ModItems.APPLE_JUICE_CARTON))
+                .add(defFilled(ModItems.LEMONADE_JAR))
+                .add(defFilled(ModItems.ICED_TEA_BOTTLE))
+                .add(defFilled(ModItems.SODA_BOTTLE))
+                .add(defFilled(ModItems.ALCOHOL_BOTTLE))
         ));
 
         // ====================================================================================================== //
@@ -197,5 +200,9 @@ public class StructureLoot implements LootTableSubProvider {
                      .add(FilledFluidContainer.filled(ModItems.BLOOD_BAG.get(), ModFluids.RED_BLOOD, UniformGenerator.between(375, 750)).setWeight(5))
                      .add(EmptyLootItem.emptyItem().setWeight(95))
         ));
+    }
+
+    protected LootPoolSingletonContainer.Builder<?> defFilled(RegistryObject<? extends MultiTankFluidItem> item) {
+        return DefFilledFluidContainer.defFilled(item.get());
     }
 }

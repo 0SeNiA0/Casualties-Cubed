@@ -1,12 +1,12 @@
 package net.zaharenko424.casualties_cubed.datagen;
 
+import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
-import net.minecraftforge.registries.RegistryObject;
-import net.zaharenko424.casualties_cubed.CasualtiesCubed;
-import net.minecraft.data.PackOutput;
 import net.minecraftforge.client.model.generators.ModelFile;
 import net.minecraftforge.common.data.ExistingFileHelper;
+import net.minecraftforge.registries.RegistryObject;
+import net.zaharenko424.casualties_cubed.CasualtiesCubed;
 
 import static net.zaharenko424.casualties_cubed.registry.ModItems.*;
 
@@ -20,26 +20,21 @@ public class ItemModelProvider extends net.minecraftforge.client.model.generator
     protected void registerModels() {
         basicItem(ALCOHOL_BOTTLE);
         basicItem(ALGINATE_DRESSING);
-        basicItem(ANTIBIOTICS_PILLS);
-        basicItem(ANTISEPTIC_SPRAY);
+        basicItem(ANTIBIOTICS_BOTTLE);
+        basicItem(ANTISEPTIC_BOTTLE);
         basicItem(AUTO_PUMP);
         basicItem(CHEST_DRAIN);
 
-        withTintLayer(AUTO_INJECTOR, AUTO_INJECTOR.getId().withPrefix("item/"), AUTO_INJECTOR.getId().withPrefix("item/").withSuffix("_fill"));
+        withTintLayer(AUTO_INJECTOR);
+        withTintLayer(MEDICINE_VIAL, CasualtiesCubed.resourceLoc("item/empty_vial"), CasualtiesCubed.resourceLoc("item/vial_color"));
+        withTintLayer(PILL_BOTTLE, CasualtiesCubed.resourceLoc("item/generic_pill0"), CasualtiesCubed.resourceLoc("item/generic_pill1"));
 
-        withExistingParent(ANTISERUM_INJECTOR.getId().toString(), AUTO_INJECTOR.getId());
         basicItem(ADHESIVE_BANDAGE);
-        withExistingParent(PROCOAGULANT_INJECTOR.getId().toString(), AUTO_INJECTOR.getId());
-        basicItem(WOUND_GLUE_SPRAY);
-        withExistingParent(STREPTOKINASE_INJECTOR.getId().toString(), AUTO_INJECTOR.getId());
-        basicItem(BONE_WELDER);
+        basicItem(PROCOAGULANT_SYRINGE);
+        basicItem(WOUND_GLUE);
+        basicItem(BONE_WELDING_TOOL);
 
-        basicItem(CANTEEN);
-
-        withTintLayer(WATER_BOTTLE);
-        withTintLayer(WATER_JUG);
-
-        basicItem(BRAIN_GROW_PILLS);
+        basicItem(BRAINGROW_BOTTLE);
         basicItem(BROWN_CAP_MUSH);
         basicItem(BRUISE_KIT);
         basicItem(DRESSING);
@@ -49,33 +44,46 @@ public class ItemModelProvider extends net.minecraftforge.client.model.generator
         basicItem(ICE_PACK);
         basicItem(LRD);
         basicItem(MAKESHIFT_LRD);
-        basicItem(HEROIN_SYRINGE);
         basicItem(MEDICAL_GAUZE);
         basicItem(MEDICAL_SUTURE);
 
-        withTintLayer(MEDICINE_VIAL, CasualtiesCubed.resourceLoc("item/empty_vial"), CasualtiesCubed.resourceLoc("item/vial_color"));
-
-        withExistingParent(CEFTRIAXONE_VIAL.getId().toString(), MEDICINE_VIAL.getId());
         basicItem(BLEACH_JUG);
-        withExistingParent(FENTANYL_VIAL.getId().toString(), MEDICINE_VIAL.getId());
-        withExistingParent(MORPHINE_VIAL.getId().toString(), MEDICINE_VIAL.getId());
-        withExistingParent(NALOXONE_VIAL.getId().toString(), MEDICINE_VIAL.getId());
-        withExistingParent(OPIUM_VIAL.getId().toString(), MEDICINE_VIAL.getId());
+        basicItem(FENTANYL_SYRINGE);
+        basicItem(MORPHINE_SYRINGE);
+        basicItem(NALOXONE_SYRINGE);
+        basicItem(NALTREXONE_BOTTLE);
+        basicItem(VASOPRESSIN_BOTTLE);
+        basicItem(AMIODARONE_BOTTLE);
+        basicItem(CEFTRIAXONE_SYRINGE);
+        basicItem(KERATIN_BOOSTER);
+        basicItem(ANTIDEPRESSANT_BOTTLE);
+        basicItem(MINDWIPE);
+        basicItem(ANTIRAD_BOTTLE);
+        basicItem(SLEEPING_PILLS);
+        basicItem(OPIUM_SYRINGE.get());
         basicItem(OLD_RAG);
-        basicItem(PAINKILLERS_PILLS);
-
-        withTintLayer(PILL_BOTTLE, CasualtiesCubed.resourceLoc("item/generic_pill0"), CasualtiesCubed.resourceLoc("item/generic_pill1"));
+        basicItem(PAINKILLER_BOTTLE);
 
         basicItem(PLASTIC_DRESSING);
         basicItem(RELIEF_CREAM_BOTTLE);
         basicItem(RIPPED_DRESSING);
         basicItem(IV_BAG);
 
-        withTintLayer(BLOOD_BAG, BLOOD_BAG.getId().withPrefix("item/"), BLOOD_BAG.getId().withPrefix("item/").withSuffix("_fill"));
+        basicItem(SYRINGE);
+        basicItem(SPRAY_BOTTLE);
+        basicItem(MILK_CARTON);
+        basicItem(BOWL_OF_CEREAL);
+        basicItem(CHOCO_MILK_BOTTLE);
+        basicItem(KETCHUP_BOTTLE);
+        basicItem(ENERGY_DRINK_CAN);
+        basicItem(COFFEE_CUP);
+        basicItem(SOUP_BOWL);
+        basicItem(APPLE_JUICE_CARTON);
+        basicItem(SODA_CAN);
+        basicItem(CANTEEN);
 
         basicItem(SPLINT);
         basicItem(STERILIZED_DRESSING);
-        basicItem(SYRINGE);
         basicItem(THERMOMETER);
         basicItem(TOURNIQUET);
         basicItem(TWEEZERS);
@@ -91,7 +99,7 @@ public class ItemModelProvider extends net.minecraftforge.client.model.generator
 
     protected void withTintLayer(RegistryObject<? extends Item> item) {
         ResourceLocation itemLoc = item.getId().withPrefix(ITEM_FOLDER + "/");
-        withTintLayer(item, itemLoc.withSuffix("0"), itemLoc.withSuffix("1"));
+        withTintLayer(item, itemLoc, itemLoc.withSuffix("_fill"));
     }
 
     protected void withTintLayer(RegistryObject<? extends Item> item, ResourceLocation base, ResourceLocation tint) {

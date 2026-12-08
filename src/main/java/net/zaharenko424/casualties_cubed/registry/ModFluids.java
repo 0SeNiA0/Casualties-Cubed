@@ -26,34 +26,34 @@ public class ModFluids {
     public static final RegistryObject<FluidType> CARBONATED_WATER_TYPE = FLUID_TYPES.register("carbonated_water", () -> new MedicalFluidType(MedicalEffects.CARBONATED_WATER, FastColor.ARGB32.color(255, 102, 166, 255)));
     public static final RegistryObject<MedicalFluid> CARBONATED_WATER = FLUIDS.register("carbonated_water", () -> new MedicalFluid(new ForgeFlowingFluid.Properties(ModFluids.CARBONATED_WATER_TYPE, ModFluids.CARBONATED_WATER, ModFluids.CARBONATED_WATER)));
 
-    public static final RegistryObject<FluidType> LRD_SERUM_TYPE = FLUID_TYPES.register("lrd_serum", () -> new MedicalFluidType(MedicalEffects.LRD_SERUM, 0xebb734));
+    public static final RegistryObject<FluidType> LRD_SERUM_TYPE = FLUID_TYPES.register("lrd_serum", () -> new MedicalFluidType(MedicalEffects.LRD_SERUM, FastColor.ARGB32.color(255, 212, 203, 135)));
     public static final RegistryObject<MedicalFluid> LRD_SERUM = FLUIDS.register("lrd_serum", () -> new MedicalFluid(new ForgeFlowingFluid.Properties(ModFluids.LRD_SERUM_TYPE, ModFluids.LRD_SERUM, ModFluids.LRD_SERUM)));
 
-    public static final RegistryObject<FluidType> MORPHINE_TYPE = FLUID_TYPES.register("morphine", () -> new MedicalFluidType(MedicalEffects.MORPHINE, 0x632329));
+    public static final RegistryObject<FluidType> MORPHINE_TYPE = FLUID_TYPES.register("morphine", () -> new MedicalFluidType(MedicalEffects.MORPHINE, FastColor.ARGB32.color(255, 150, 123, 95)));
     public static final RegistryObject<MedicalFluid> MORPHINE = FLUIDS.register("morphine", () -> new MedicalFluid(new ForgeFlowingFluid.Properties(ModFluids.MORPHINE_TYPE, ModFluids.MORPHINE, ModFluids.MORPHINE)));
 
-    public static final RegistryObject<FluidType> BIO_CHEM_TYPE = FLUID_TYPES.register("bio_chem", () -> new MedicalFluidType(MedicalEffects.BIO_CHEM, -6364641));
+    public static final RegistryObject<FluidType> BIO_CHEM_TYPE = FLUID_TYPES.register("bio_chem", () -> new MedicalFluidType(MedicalEffects.BIO_CHEM, FastColor.ARGB32.color(255, 179, 255, 37)));
     public static final RegistryObject<MedicalFluid> BIO_CHEM = FLUIDS.register("bio_chem", () -> new MedicalFluid(new ForgeFlowingFluid.Properties(ModFluids.BIO_CHEM_TYPE, ModFluids.BIO_CHEM, ModFluids.BIO_CHEM)));
 
-    public static final RegistryObject<FluidType> OPIUM_TYPE = FLUID_TYPES.register("opium", () -> new MedicalFluidType(MedicalEffects.OPIUM, 0xeb4034));
+    public static final RegistryObject<FluidType> OPIUM_TYPE = FLUID_TYPES.register("opium", () -> new MedicalFluidType(MedicalEffects.OPIUM, FastColor.ARGB32.color(255, 255, 235, 81)));
     public static final RegistryObject<MedicalFluid> OPIUM = FLUIDS.register("opium", () -> new MedicalFluid(new ForgeFlowingFluid.Properties(ModFluids.OPIUM_TYPE, ModFluids.OPIUM, ModFluids.OPIUM)));
 
-    public static final RegistryObject<FluidType> PAINKILLERS_TYPE = FLUID_TYPES.register("painkillers", () -> new MedicalFluidType(MedicalEffects.PAINKILLERS, 0x888888));
+    public static final RegistryObject<FluidType> PAINKILLERS_TYPE = FLUID_TYPES.register("painkillers", () -> new MedicalFluidType(MedicalEffects.PAINKILLERS, -1));
     public static final RegistryObject<MedicalFluid> PAINKILLERS = FLUIDS.register("painkillers", () -> new MedicalFluid(new ForgeFlowingFluid.Properties(ModFluids.PAINKILLERS_TYPE, ModFluids.PAINKILLERS, ModFluids.PAINKILLERS)));
 
-    public static final RegistryObject<FluidType> HEROIN_TYPE = FLUID_TYPES.register("heroin", () -> new MedicalFluidType(MedicalEffects.HEROIN, 0xedf8ff));
+    public static final RegistryObject<FluidType> HEROIN_TYPE = FLUID_TYPES.register("heroin", () -> new MedicalFluidType(MedicalEffects.HEROIN, FastColor.ARGB32.color(255, 234, 234, 234)));
     public static final RegistryObject<MedicalFluid> HEROIN = FLUIDS.register("heroin", () -> new MedicalFluid(new ForgeFlowingFluid.Properties(ModFluids.HEROIN_TYPE, ModFluids.HEROIN, ModFluids.HEROIN)));
 
-    public static final RegistryObject<FluidType> NALOXONE_TYPE = FLUID_TYPES.register("naloxone", () -> new MedicalFluidType(MedicalEffects.NALOXONE, 0xf2abff));
+    public static final RegistryObject<FluidType> NALOXONE_TYPE = FLUID_TYPES.register("naloxone", () -> new MedicalFluidType(MedicalEffects.NALOXONE, FastColor.ARGB32.color(255, 232, 216, 190)));
     public static final RegistryObject<MedicalFluid> NALOXONE = FLUIDS.register("naloxone", () -> new MedicalFluid(new ForgeFlowingFluid.Properties(ModFluids.NALOXONE_TYPE, ModFluids.NALOXONE, ModFluids.NALOXONE)));
 
     public static final RegistryObject<FluidType> NALTREXONE_TYPE = FLUID_TYPES.register("naltrexone", () -> new MedicalFluidType(MedicalEffects.NALTREXONE, -1));
     public static final RegistryObject<MedicalFluid> NALTREXONE = FLUIDS.register("naltrexone", () -> new MedicalFluid(new ForgeFlowingFluid.Properties(ModFluids.NALTREXONE_TYPE, ModFluids.NALTREXONE, ModFluids.NALTREXONE)));
 
-    public static final RegistryObject<FluidType> CEFTRIAXONE_TYPE = FLUID_TYPES.register("ceftriaxone", () -> new MedicalFluidType(MedicalEffects.CEFTRAIAXONE, 0x184a19));
+    public static final RegistryObject<FluidType> CEFTRIAXONE_TYPE = FLUID_TYPES.register("ceftriaxone", () -> new MedicalFluidType(MedicalEffects.CEFTRAIAXONE, FastColor.ARGB32.color(255, 70, 207, 48)));
     public static final RegistryObject<MedicalFluid> CEFTRIAXONE = FLUIDS.register("ceftriaxone", () -> new MedicalFluid(new ForgeFlowingFluid.Properties(ModFluids.CEFTRIAXONE_TYPE, ModFluids.CEFTRIAXONE, ModFluids.CEFTRIAXONE)));
 
-    public static final RegistryObject<FluidType> FENTANYL_TYPE = FLUID_TYPES.register("fentanyl", () -> new MedicalFluidType(MedicalEffects.FENTANYL, 0xa1d9ff));
+    public static final RegistryObject<FluidType> FENTANYL_TYPE = FLUID_TYPES.register("fentanyl", () -> new MedicalFluidType(MedicalEffects.FENTANYL, FastColor.ARGB32.color(255, 87, 242, 255)));
     public static final RegistryObject<MedicalFluid> FENTANYL = FLUIDS.register("fentanyl", () -> new MedicalFluid(new ForgeFlowingFluid.Properties(ModFluids.FENTANYL_TYPE, ModFluids.FENTANYL, ModFluids.FENTANYL)));
 
     public static final RegistryObject<FluidType> KETCHUP_TYPE = FLUID_TYPES.register("ketchup", () -> new MedicalFluidType(MedicalEffects.KETCHUP, FastColor.ARGB32.color(255, 255, 43, 43)));
@@ -77,10 +77,10 @@ public class ModFluids {
     public static final RegistryObject<FluidType> ORANGE_JUICE_TYPE = FLUID_TYPES.register("orange_juice", () -> new MedicalFluidType(MedicalEffects.ORANGE_JUICE, FastColor.ARGB32.color(255, 137, 41, 255)));
     public static final RegistryObject<MedicalFluid> ORANGE_JUICE = FLUIDS.register("orange_juice", () -> new MedicalFluid(new ForgeFlowingFluid.Properties(ModFluids.ORANGE_JUICE_TYPE, ModFluids.ORANGE_JUICE, ModFluids.ORANGE_JUICE)));
 
-    public static final RegistryObject<FluidType> LEMONADE_TYPE = FLUID_TYPES.register("lemonade", () -> new MedicalFluidType(MedicalEffects.LEMONADE, FastColor.ARGB32.color(255, 247, 97, 255)));
+    public static final RegistryObject<FluidType> LEMONADE_TYPE = FLUID_TYPES.register("lemonade", () -> new MedicalFluidType(MedicalEffects.LEMONADE, FastColor.ARGB32.color(255, 255, 247, 97)));
     public static final RegistryObject<MedicalFluid> LEMONADE = FLUIDS.register("lemonade", () -> new MedicalFluid(new ForgeFlowingFluid.Properties(ModFluids.LEMONADE_TYPE, ModFluids.LEMONADE, ModFluids.LEMONADE)));
 
-    public static final RegistryObject<FluidType> URINE_TYPE = FLUID_TYPES.register("urine", () -> new MedicalFluidType(MedicalEffects.URINE, FastColor.ARGB32.color(255, 218, 84, 255)));
+    public static final RegistryObject<FluidType> URINE_TYPE = FLUID_TYPES.register("urine", () -> new MedicalFluidType(MedicalEffects.URINE, FastColor.ARGB32.color(255, 255, 218, 84)));
     public static final RegistryObject<MedicalFluid> URINE = FLUIDS.register("urine", () -> new MedicalFluid(new ForgeFlowingFluid.Properties(ModFluids.URINE_TYPE, ModFluids.URINE, ModFluids.URINE)));
 
     public static final RegistryObject<FluidType> ICE_TEA_TYPE = FLUID_TYPES.register("ice_tea", () -> new MedicalFluidType(MedicalEffects.ICE_TEA, FastColor.ARGB32.color(255, 250, 135, 52)));

@@ -143,7 +143,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .save(consumer);
 
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BONE_WELDER.get())
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BONE_WELDING_TOOL.get())
                 .pattern("II")
                 .pattern("RI")
                 .pattern("RG")
@@ -292,7 +292,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .define('R', Tags.Items.DUSTS_REDSTONE)
                 .define('D', Tags.Items.GEMS_DIAMOND)
                 .unlockedBy(getHasName(Items.IRON_INGOT), has(Tags.Items.INGOTS_IRON))
-                .save(consumer, ModItems.AUTO_PUMP.getId());
+                .save(consumer);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.CHEST_DRAIN.get())
                 .pattern(" DD")
@@ -310,7 +310,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .pattern("MMM")
                 .pattern("IPI")
                 .pattern("PGP")
-                .define('M', ModItems.MEDICINE_VIAL.get())
+                .define('M', Items.GLASS_BOTTLE)
                 .define('I', Tags.Items.INGOTS_IRON)
                 .define('P', ItemTags.PLANKS)
                 .define('G', Tags.Items.INGOTS_GOLD)
@@ -537,24 +537,24 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.GLASS_BOTTLE)
                 .requires(CasualtiesCubedTags.Item.VIAL_ITEMS)
-                .unlockedBy(getHasName(ModItems.MEDICINE_VIAL.get()), has(CasualtiesCubedTags.Item.VIAL_ITEMS))
+                .unlockedBy("has_vial_like", has(CasualtiesCubedTags.Item.VIAL_ITEMS))
                 .save(consumer, CasualtiesCubed.resourceLoc("all_to_bottle"));
 
         stonecutterResultFromBase(consumer, RecipeCategory.MISC, ModItems.MEDICINE_VIAL.get(), Items.GLASS_BOTTLE);
         stonecutterResultFromBase(consumer, RecipeCategory.MISC, ModItems.WATER_BOTTLE.get(), Items.GLASS_BOTTLE);
         stonecutterResultFromBase(consumer, RecipeCategory.MISC, ModItems.PILL_BOTTLE.get(), Items.GLASS_BOTTLE);
         stonecutterResultFromBase(consumer, RecipeCategory.MISC, ModItems.AUTO_INJECTOR.get(), Items.GLASS_BOTTLE);
-        stonecutterResultFromBase(consumer, RecipeCategory.MISC, ModItems.ANTISERUM_INJECTOR.get(), Items.GLASS_BOTTLE);
-        stonecutterResultFromBase(consumer, RecipeCategory.MISC, ModItems.STREPTOKINASE_INJECTOR.get(), Items.GLASS_BOTTLE);
-        stonecutterResultFromBase(consumer, RecipeCategory.MISC, ModItems.PROCOAGULANT_INJECTOR.get(), Items.GLASS_BOTTLE);
-        stonecutterResultFromBase(consumer, RecipeCategory.MISC, ModItems.OPIUM_VIAL.get(), Items.GLASS_BOTTLE);
-        stonecutterResultFromBase(consumer, RecipeCategory.MISC, ModItems.NALOXONE_VIAL.get(), Items.GLASS_BOTTLE);
-        stonecutterResultFromBase(consumer, RecipeCategory.MISC, ModItems.MORPHINE_VIAL.get(), Items.GLASS_BOTTLE);
-        stonecutterResultFromBase(consumer, RecipeCategory.MISC, ModItems.FENTANYL_VIAL.get(), Items.GLASS_BOTTLE);
-        stonecutterResultFromBase(consumer, RecipeCategory.MISC, ModItems.CEFTRIAXONE_VIAL.get(), Items.GLASS_BOTTLE);
+        stonecutterResultFromBase(consumer, RecipeCategory.MISC, ModItems.ANTISERUM_SYRINGE.get(), Items.GLASS_BOTTLE);
+        stonecutterResultFromBase(consumer, RecipeCategory.MISC, ModItems.STREPTOKINASE_SYRINGE.get(), Items.GLASS_BOTTLE);
+        stonecutterResultFromBase(consumer, RecipeCategory.MISC, ModItems.PROCOAGULANT_SYRINGE.get(), Items.GLASS_BOTTLE);
+        stonecutterResultFromBase(consumer, RecipeCategory.MISC, ModItems.OPIUM_SYRINGE.get(), Items.GLASS_BOTTLE);
+        stonecutterResultFromBase(consumer, RecipeCategory.MISC, ModItems.NALOXONE_SYRINGE.get(), Items.GLASS_BOTTLE);
+        stonecutterResultFromBase(consumer, RecipeCategory.MISC, ModItems.MORPHINE_SYRINGE.get(), Items.GLASS_BOTTLE);
+        stonecutterResultFromBase(consumer, RecipeCategory.MISC, ModItems.FENTANYL_SYRINGE.get(), Items.GLASS_BOTTLE);
+        stonecutterResultFromBase(consumer, RecipeCategory.MISC, ModItems.CEFTRIAXONE_SYRINGE.get(), Items.GLASS_BOTTLE);
 
         stonecuttingAllToAll(consumer, RecipeCategory.MISC, ModItems.BLOOD_BAG, ModItems.IV_BAG);
-        stonecuttingAllToAll(consumer, RecipeCategory.MISC, ModItems.WATER_BOTTLE, ModItems.ANTISEPTIC_SPRAY, ModItems.WOUND_GLUE_SPRAY, ModItems.RELIEF_CREAM_BOTTLE);
+        stonecuttingAllToAll(consumer, RecipeCategory.MISC, ModItems.WATER_BOTTLE, ModItems.ANTISEPTIC_BOTTLE, ModItems.WOUND_GLUE, ModItems.RELIEF_CREAM_BOTTLE);
         stonecuttingAllToAll(consumer, RecipeCategory.MISC, ModItems.WATER_JUG, ModItems.BLEACH_JUG);
 
 

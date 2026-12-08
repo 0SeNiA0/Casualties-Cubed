@@ -83,14 +83,6 @@ public class CommonEvent {
             switch (mapping.getKey().getPath()) {
                 case "band_aids" -> mapping.remap(ModItems.ADHESIVE_BANDAGE.get());
                 case "alcohol" -> mapping.remap(ModItems.ALCOHOL_BOTTLE.get());
-                case "antiserum" -> mapping.remap(ModItems.ANTISERUM_INJECTOR.get());
-                case "antibiotics" -> mapping.remap(ModItems.ANTIBIOTICS_PILLS.get());
-                case "antiseptic" -> mapping.remap(ModItems.ANTISEPTIC_SPRAY.get());
-                case "blood_clotting" -> mapping.remap(ModItems.PROCOAGULANT_INJECTOR.get());
-                case "blood_thinner" -> mapping.remap(ModItems.STREPTOKINASE_INJECTOR.get());
-                case "brain_grow" -> mapping.remap(ModItems.BRAIN_GROW_PILLS.get());
-                case "ceftriaxone" -> mapping.remap(ModItems.CEFTRIAXONE_VIAL.get());
-                case "painkillers" -> mapping.remap(ModItems.PAINKILLERS_PILLS.get());
                 case "saline", "saline_bag" -> mapping.remap(ModItems.IV_BAG.get());
                 case "relief_cream" -> mapping.remap(ModItems.RELIEF_CREAM_BOTTLE.get());
                 case "heroin_vial" -> mapping.remap(ModItems.HEROIN_SYRINGE.get());
@@ -99,6 +91,21 @@ public class CommonEvent {
                 case "scav_plushie" -> mapping.remap(ModItems.EXPIE_PLUSHY.get());
 
                 case "bottle" -> mapping.remap(ModItems.WATER_BOTTLE.get());
+
+                case "opium_vial" -> mapping.remap(ModItems.OPIUM_SYRINGE.get());
+                case "morphine_vial" -> mapping.remap(ModItems.MORPHINE_SYRINGE.get());
+                case "fentanyl_vial" -> mapping.remap(ModItems.FENTANYL_SYRINGE.get());
+                case "naloxone_vial" -> mapping.remap(ModItems.NALOXONE_SYRINGE.get());
+                case "ceftriaxone", "ceftriaxone_vial" -> mapping.remap(ModItems.CEFTRIAXONE_SYRINGE.get());
+                case "antibiotics", "antibiotics_pill_bottle" -> mapping.remap(ModItems.ANTIBIOTICS_BOTTLE.get());
+                case "brain_grow", "brain_grow_pill_bottle" -> mapping.remap(ModItems.BRAINGROW_BOTTLE.get());
+                case "blood_clotting", "procoagulant_injector" -> mapping.remap(ModItems.PROCOAGULANT_SYRINGE.get());
+                case "painkillers", "painkillers_pill_bottle" -> mapping.remap(ModItems.PAINKILLER_BOTTLE.get());
+                case "wound_glue_spray_bottle" -> mapping.remap(ModItems.WOUND_GLUE.get());
+                case "antiserum", "antiserum_injector" -> mapping.remap(ModItems.ANTISERUM_SYRINGE.get());
+                case "blood_thinner", "streptokinase_injector" -> mapping.remap(ModItems.STREPTOKINASE_SYRINGE.get());
+                case "antiseptic", "antiseptic_spray_bottle" -> mapping.remap(ModItems.ANTISEPTIC_BOTTLE.get());
+                case "bone_welder" -> mapping.remap(ModItems.BONE_WELDING_TOOL.get());
             }
         }
 

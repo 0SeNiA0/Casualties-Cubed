@@ -34,14 +34,14 @@ public class ModItemTagProvider extends ItemTagsProvider {
                         ModItems.WATER_BOTTLE.get(),
                         ModItems.PILL_BOTTLE.get(),
                         ModItems.AUTO_INJECTOR.get(),
-                        ModItems.ANTISERUM_INJECTOR.get(),
-                        ModItems.STREPTOKINASE_INJECTOR.get(),
-                        ModItems.PROCOAGULANT_INJECTOR.get(),
-                        ModItems.OPIUM_VIAL.get(),
-                        ModItems.NALOXONE_VIAL.get(),
-                        ModItems.MORPHINE_VIAL.get(),
-                        ModItems.FENTANYL_VIAL.get(),
-                        ModItems.CEFTRIAXONE_VIAL.get()
+                        ModItems.ANTISERUM_SYRINGE.get(),
+                        ModItems.STREPTOKINASE_SYRINGE.get(),
+                        ModItems.PROCOAGULANT_SYRINGE.get(),
+                        ModItems.OPIUM_SYRINGE.get(),
+                        ModItems.NALOXONE_SYRINGE.get(),
+                        ModItems.MORPHINE_SYRINGE.get(),
+                        ModItems.FENTANYL_SYRINGE.get(),
+                        ModItems.CEFTRIAXONE_SYRINGE.get()
                 );
 
         this.tag(CasualtiesCubedTags.Item.ALCOHOL_CREATABLE)
