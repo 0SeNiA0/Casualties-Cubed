@@ -61,12 +61,6 @@ public class ModNetwork {
         registerServerbound(ServerboundDislocationTryPacket.class, ServerboundDislocationTryPacket::encode,
                 ServerboundDislocationTryPacket::new, ServerPacketHandler::handleDislocationFix);
 
-        registerServerbound(ServerboundExchangeItemInBagPacket.class, ServerboundExchangeItemInBagPacket::encode,
-                ServerboundExchangeItemInBagPacket::new, ServerPacketHandler::handleExchangeItemInBag);
-
-        registerServerbound(ServerboundExchangeItemInHandPacket.class, ServerboundExchangeItemInHandPacket::encode,
-                ServerboundExchangeItemInHandPacket::new,ServerPacketHandler::handleExchangeItemInHand);
-
         registerServerbound(ServerboundTransferFluidPacket.class, ServerboundTransferFluidPacket::encode,
                 ServerboundTransferFluidPacket::new, ServerPacketHandler::handleTransferFluid);
 
@@ -97,8 +91,8 @@ public class ModNetwork {
         registerServerbound(ServerboundUseMedItemPacket.class, ServerboundUseMedItemPacket::encode,
                 ServerboundUseMedItemPacket::new, ServerPacketHandler::handleUseMedItem);
 
-        registerServerbound(ServerboundUseSyringePacket.class, ServerboundUseSyringePacket::encode,
-                ServerboundUseSyringePacket::new, ServerPacketHandler::handleUseSyringe);
+        registerServerbound(ServerboundSyringeInjectPacket.class, ServerboundSyringeInjectPacket::encode,
+                ServerboundSyringeInjectPacket::new, ServerPacketHandler::handleSyringeInject);
 
         registerServerbound(ServerboundSwapItemsPacket.class, ServerboundSwapItemsPacket::encode,
                 ServerboundSwapItemsPacket::new, ServerPacketHandler::handleSwapItems);

@@ -1,7 +1,7 @@
 package net.zaharenko424.casualties_cubed.client.gui.widget;
 
 import net.zaharenko424.casualties_cubed.CasualtiesCubed;
-import net.zaharenko424.casualties_cubed.client.gui.minigames.CPRMinigameScreen;
+import net.zaharenko424.casualties_cubed.client.gui.minigame.CPRMinigameScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;

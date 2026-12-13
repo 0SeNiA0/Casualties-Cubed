@@ -4,12 +4,14 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.zaharenko424.casualties_cubed.PlayerHealthProvider;
-import net.zaharenko424.casualties_cubed.util.Util;
-import net.zaharenko424.casualties_cubed.fluid_system.MultiTankHelper;
+import net.zaharenko424.casualties_cubed.fluid_system.MultiFluidHandler;
 import net.zaharenko424.casualties_cubed.limbs.Limb;
 import net.zaharenko424.casualties_cubed.limbs.LimbStatistics;
 import net.zaharenko424.casualties_cubed.registry.ModFluids;
+import net.zaharenko424.casualties_cubed.util.FluidUtil;
+import net.zaharenko424.casualties_cubed.util.Util;
 
 public class MakeshiftLRDItem extends LRDItem {
 
@@ -24,8 +26,12 @@ public class MakeshiftLRDItem extends LRDItem {
 
     @Override
     public void onMedicalUse(ServerPlayer source, ServerPlayer target, Limb limb, ItemStack stack) {
-        if (MultiTankHelper.getAmountOfFluid(stack, new FluidStack(ModFluids.LRD_SERUM.get(), 1)) >= 25) {
-            if (!source.isCreative()) MultiTankHelper.drainSpecificFluid(stack, 25, new FluidStack(ModFluids.LRD_SERUM.get(), 1));
+        MultiFluidHandler handler = getHandler(stack);
+        FluidStack lrd = new FluidStack(ModFluids.LRD_SERUM.get(), 25);
+        if (FluidUtil.amount(handler.drainDecimal(lrd, IFluidHandler.FluidAction.SIMULATE)) >= 24) {
+            if (!source.isCreative()) {
+                handler.drainDecimal(lrd, IFluidHandler.FluidAction.EXECUTE);
+            }
 
             target.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).ifPresent(data -> {
                 LimbStatistics stats = data.getLimb(limb);

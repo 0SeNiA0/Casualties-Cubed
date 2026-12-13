@@ -19,11 +19,11 @@ public class GenericTintedBottle extends GenericBottle implements FluidTint {
         super(capacity, defFluid);
     }
 
-    public GenericTintedBottle(Supplier<? extends Fluid> defFluid, int drinkAmount) {
+    public GenericTintedBottle(Supplier<? extends Fluid> defFluid, float drinkAmount) {
         super(defFluid, drinkAmount);
     }
 
-    public GenericTintedBottle(int capacity, int drinkAmount, Supplier<? extends Fluid> defFluid) {
+    public GenericTintedBottle(int capacity, float drinkAmount, Supplier<? extends Fluid> defFluid) {
         super(capacity, drinkAmount, defFluid);
     }
 

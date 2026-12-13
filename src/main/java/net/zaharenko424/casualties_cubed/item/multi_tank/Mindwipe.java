@@ -11,7 +11,7 @@ public class Mindwipe extends BottleItem {
     }
 
     @Override
-    public int getDrinkingAmount() {
+    public float getDrinkingAmount() {
         return 60;
     }
 

@@ -18,11 +18,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.zaharenko424.casualties_cubed.fluid_system.MedicalFluidType;
-import net.zaharenko424.casualties_cubed.fluid_system.MultiTankHelper;
+import net.zaharenko424.casualties_cubed.fluid_system.MultiFluidHandler;
 import net.zaharenko424.casualties_cubed.item.api.ISimpleMedicalUsable;
 import net.zaharenko424.casualties_cubed.limbs.Limb;
 import net.zaharenko424.casualties_cubed.registry.ModFluids;
+import net.zaharenko424.casualties_cubed.util.FluidUtil;
 
 import java.util.List;
 
@@ -38,16 +40,17 @@ public class BottleItem extends MultiTankFluidItem implements ISimpleMedicalUsab
     }
 
     @Override
-    public ItemStack finishUsingItem(ItemStack pStack, Level pLevel, LivingEntity pLivingEntity) {
-        if (!(pLivingEntity instanceof ServerPlayer player)) return pStack;
+    public ItemStack finishUsingItem(ItemStack stack, Level pLevel, LivingEntity pLivingEntity) {
+        if (!(pLivingEntity instanceof ServerPlayer player)) return stack;
 
-        int max = (int) Math.min(MultiTankHelper.getFilledTotal(pStack), getDrinkingAmount());
-        List<FluidStack> drained = MultiTankHelper.drain(pStack, max, player.isCreative());
+        MultiFluidHandler handler = getHandler(stack);
+        float max = Math.min(handler.totalFluid(), getDrinkingAmount());
+        List<FluidStack> drained = handler.drainProportional(max, player.isCreative() ? IFluidHandler.FluidAction.SIMULATE : IFluidHandler.FluidAction.EXECUTE);
         for (FluidStack fs : drained) {
-            MedicalFluidType.ingest(player, fs.getAmount(), fs.getFluid());
+            MedicalFluidType.ingest(player, FluidUtil.amount(fs), fs.getRawFluid());
         }
 
-        return pStack;
+        return stack;
     }
 
     @Override
@@ -65,39 +68,40 @@ public class BottleItem extends MultiTankFluidItem implements ISimpleMedicalUsab
         return 15;
     }
 
-    public int getDrinkingAmount() {
+    public float getDrinkingAmount() {
         return 100;
     }
 
-    public int getOnSkinAmount() {
+    public float getOnSkinAmount() {
         return 100;
     }
 
     @Override
     public void onMedicalUse(ServerPlayer source, ServerPlayer target, Limb limb, ItemStack stack) {
-        int max = (int) Math.min(MultiTankHelper.getFilledTotal(stack), getOnSkinAmount());
-        List<FluidStack> drained = MultiTankHelper.drain(stack, max, source.isCreative());
+        MultiFluidHandler handler = getHandler(stack);
+        float max = Math.min(handler.totalFluid(), getOnSkinAmount());
+        List<FluidStack> drained = handler.drainProportional(max, source.isCreative() ? IFluidHandler.FluidAction.SIMULATE : IFluidHandler.FluidAction.EXECUTE);
         for (FluidStack fs : drained) {
-            MedicalFluidType.apply(target, fs.getAmount(), limb, fs.getFluid());
+            MedicalFluidType.apply(target, FluidUtil.amount(fs), limb, fs.getRawFluid());
         }
     }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        MultiFluidHandler handler = getHandler(stack);
 
         // First do a fluid raytrace (the same one buckets use)
         BlockHitResult hitResult = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
-        float cap = MultiTankHelper.getCapacity(stack);
-        float amountOfFluids = MultiTankHelper.getFilledTotal(stack);
-        float amountToFill = Math.min(100, cap - amountOfFluids);
+        float amountOfFluids = handler.totalFluid();
+        float amountToFill = Math.min(100, getCapacity() - amountOfFluids);
         if (hitResult.getType() == HitResult.Type.BLOCK && amountToFill > 0) {
             BlockPos pos = hitResult.getBlockPos();
             BlockState state = level.getBlockState(pos);
 
             // Check for water source
             if (state.getBlock() == Blocks.WATER && state.getFluidState().isSource()) {
-                MultiTankHelper.addFluid(stack, 100, new FluidStack(ModFluids.GROUNDWATER.get(), 1));
+                handler.fillDecimal(new FluidStack(ModFluids.GROUNDWATER.get(), 100), IFluidHandler.FluidAction.EXECUTE);
 
                 // play a sound (optional)
                 player.playSound(SoundEvents.BOTTLE_FILL, 1.0F, 1.0F);
@@ -108,8 +112,7 @@ public class BottleItem extends MultiTankFluidItem implements ISimpleMedicalUsab
         }
 
         // Fallback to normal drinking/use
-        if (MultiTankHelper.getFilledTotal(stack) > 0)
-            player.startUsingItem(hand);
+        if (handler.totalFluid() > 0) player.startUsingItem(hand);
 
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }

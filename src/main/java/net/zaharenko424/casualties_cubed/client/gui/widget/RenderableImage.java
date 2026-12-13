@@ -9,6 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.zaharenko424.casualties_cubed.client.gui.WidgetHelper;
+import net.zaharenko424.casualties_cubed.util.FloatBiConsumer;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
@@ -98,7 +99,7 @@ public class RenderableImage implements Renderable {
                 WidgetHelper.blit(image.texture, graphics.pose(), image.u * (1 - image.fillAmount), 0, image.u * image.fillAmount, image.v, image.uOffset + image.u * (1 - image.fillAmount), image.vOffset, image.u * image.fillAmount, image.v, image.texWidth, image.texHeight)),
         BOTTOM_TO_TOP((graphics, image, partialTick) ->
                 WidgetHelper.blit(image.texture, graphics.pose(), 0, image.v * (1 - image.fillAmount), image.u, image.v * image.fillAmount, image.uOffset, image.vOffset + image.v * (1 - image.fillAmount), image.u, image.v * image.fillAmount, image.texWidth, image.texHeight)),
-        CLOCKWISE_360((graphics, image, partialTick) -> {//TODO test
+        CLOCKWISE_360((graphics, image, partialTick) -> {
             float amount = image.fillAmount;
             for (int i = 0; i < 4; i++) {
                 if ((i + 1) * 0.25f <= amount) {//draw fully filled pieces
@@ -109,60 +110,79 @@ public class RenderableImage implements Renderable {
                     continue;
                 }
 
-                float rad = Mth.TWO_PI * image.fillAmount;
-                float x = Mth.cos(-(rad - Mth.HALF_PI));
-                float y = Mth.sin(rad + Mth.HALF_PI);
-                float squareX;
-                float squareY;
-
-                if (Math.abs(x) >= Math.abs(y)) {
-                    squareX = Math.signum(x);
-                    squareY = y / Math.abs(x);
-                } else {
-                    squareX = x / Math.abs(y);
-                    squareY = Math.signum(y);
-                }
+                // Idea - draw first 2 vertices in a quad : then draw the other 2 together until
+                // the top right corner is reached :˙ after which one of the points is left in the corner
+                // and the other one continues down to form a full quad ::
+                // rotate for all 4 sub quads of a bigger quad
 
                 RenderSystem.setShaderTexture(0, image.texture);
                 RenderSystem.setShader(GameRenderer::getPositionTexShader);
-                PoseStack stack = graphics.pose();
-                stack.pushPose();
-                stack.translate(-image.u / 4f, image.v / 4f, 0);
-                stack.mulPose(new Quaternionf().rotateZ(i * Mth.HALF_PI));
-                stack.translate(image.u / 4f, -image.v / 4f, 0);
-                Matrix4f matrix4f = stack.last().pose();
+                PoseStack pose = graphics.pose();
+                Matrix4f matrix4f = pose.last().pose();
                 BufferBuilder bufferbuilder = Tesselator.getInstance().getBuilder();
                 bufferbuilder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+                float halfU = image.u / 2f, halfV = image.v / 2f;
+                float rad = Mth.TWO_PI * image.fillAmount;
+                float x = 0, y = 0;
+                
+                FloatBiConsumer consumer = (x1, y1) ->
+                        bufferbuilder.vertex(matrix4f, x1, y1, 0).uv((image.uOffset + x1) / image.texWidth, (image.vOffset + y1) / image.texHeight).endVertex();
+                
+                switch (i) {
+                    case 0 -> {
+                        if (rad < Mth.PI / 4) {// tan a = x / y; x = tan a * y, y = x / tan a
+                            x = (float) (Math.tan(rad) * halfV);
+                        } else {
+                            x = halfU;
+                            y = halfU - (float) (halfU / Math.tan(rad));
+                        }
 
-                float uvRotation = i * Mth.HALF_PI;
-                Vector3f uv = new Vector3f(image.uOffset + image.u / 2f, 0, 0);
-                uv.rotateZ(uvRotation);
-                bufferbuilder.vertex(matrix4f, image.u / 2f, 0, 0).uv(uv.x, uv.y).endVertex();
-                uv.set(image.uOffset + image.u / 2f, image.vOffset + image.v / 2f, 0);
-                uv.rotateZ(uvRotation);
-                bufferbuilder.vertex(matrix4f, image.u / 2f, 0, 0).uv(uv.x, uv.y).endVertex();
-
-                if (squareX == 1) {
-                    uv.set(image.uOffset + image.u, image.vOffset + image.v / 2f * squareY, 0);
-                    uv.rotateZ(uvRotation);
-                    bufferbuilder.vertex(matrix4f, image.u, image.v / 2f * squareY, 0).uv(uv.x, uv.y).endVertex();
-
-                    if (squareY == 1) {
-                        bufferbuilder.vertex(matrix4f, image.u, image.v / 2f * squareY, 0).uv(uv.x, uv.y).endVertex();
-                    } else {
-                        uv.set(image.uOffset + image.u, image.vOffset, 0);
-                        uv.rotateZ(uvRotation);
-                        bufferbuilder.vertex(matrix4f, image.u, 0, 0).uv(uv.x, uv.y).endVertex();
+                        consumer.accept(halfU, 0);
+                        consumer.accept(halfU, halfV);
+                        consumer.accept(halfU + x, y);
+                        consumer.accept(halfU + x, 0);
                     }
-                } else {//squareY must be 1
-                    uv.set(image.uOffset + image.u / 2f + image.u / 2f * squareX, image.vOffset, 0);
-                    uv.rotateZ(uvRotation);
-                    bufferbuilder.vertex(matrix4f, image.u / 2f * squareX, 0, 0).uv(uv.x, uv.y).endVertex();
-                    bufferbuilder.vertex(matrix4f, image.u / 2f * squareX, 0, 0).uv(uv.x, uv.y).endVertex();
-                }
+                    case 1 -> {
+                        if (rad < Mth.PI / 4 * 3) {// tan a = x / y; x = tan a * y, y = x / tan a
+                            x = halfU;
+                            y = -(float) (halfU / Math.tan(rad));
+                        } else {
+                            x = -(float) (Math.tan(rad) * halfV);
+                            y = halfV;
+                        }
 
+                        consumer.accept(halfU, halfV);
+                        consumer.accept(halfU + x, halfV + y);
+                        consumer.accept(image.u, halfV + y);
+                        consumer.accept(image.u, halfV);
+                    }
+                    case 2 -> {
+                        if (rad < Mth.PI + Mth.PI / 4) {// tan a = x / y; x = tan a * y, y = x / tan a
+                            x = halfU - (float) (Math.tan(rad) * halfV);
+                            y = halfV;
+                        } else {
+                            y = (float) (halfU / Math.tan(rad));
+                        }
+
+                        consumer.accept(x, halfV + y);
+                        consumer.accept(x, image.v);
+                        consumer.accept(halfU, image.v);
+                        consumer.accept(halfU, halfV);
+                    }
+                    default -> {//3
+                        if (rad < Mth.PI + Mth.PI / 4 * 3) {// tan a = x / y; x = tan a * y, y = x / tan a
+                            y = halfV + (float) (halfU / Math.tan(rad));
+                        } else {
+                            x = halfU + (float) (Math.tan(rad) * halfV);
+                        }
+
+                        consumer.accept(0, y);
+                        consumer.accept(0, halfV);
+                        consumer.accept(halfU, halfV);
+                        consumer.accept(x, y);
+                    }
+                }
                 BufferUploader.drawWithShader(bufferbuilder.end());
-                stack.popPose();
                 return;
             }
         });

@@ -13,7 +13,7 @@ import net.minecraftforge.common.MinecraftForge;
 import net.zaharenko424.casualties_cubed.CasualtiesCubed;
 import net.zaharenko424.casualties_cubed.client.Keybinds;
 import net.zaharenko424.casualties_cubed.client.event.RegisterMoodlesEvent;
-import net.zaharenko424.casualties_cubed.client.gui.minigames.Minigame;
+import net.zaharenko424.casualties_cubed.client.gui.minigame.Minigame;
 import net.zaharenko424.casualties_cubed.client.gui.screen.HealthScreen;
 import net.zaharenko424.casualties_cubed.client.gui.widget.ImageButton;
 import net.zaharenko424.casualties_cubed.client.gui.widget.RenderableImage;

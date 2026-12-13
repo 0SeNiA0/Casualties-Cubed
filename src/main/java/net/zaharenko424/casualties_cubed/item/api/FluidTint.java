@@ -1,20 +1,19 @@
 package net.zaharenko424.casualties_cubed.item.api;
 
 import net.minecraft.world.item.ItemStack;
-import net.zaharenko424.casualties_cubed.util.ColorUtil;
-import net.zaharenko424.casualties_cubed.fluid_system.MultiTankHelper;
 import net.zaharenko424.casualties_cubed.item.multi_tank.MultiTankFluidItem;
+import net.zaharenko424.casualties_cubed.util.FluidUtil;
 
 public interface FluidTint {
 
     default int getColor(ItemStack stack, int tintIndex) {
-        if (tintIndex != 1 || !(stack.getItem() instanceof MultiTankFluidItem)) return -1;
+        if (tintIndex != 1 || !(stack.getItem() instanceof MultiTankFluidItem item)) return -1;
 
-        if (MultiTankHelper.getFilledTotal(stack) <= 0) {
+        if (item.getHandler(stack).totalFluid() <= 0) {
             return defTint();
         }
 
-        return ColorUtil.mixColors(MultiTankHelper.getColorRatios(stack)) | 0xFF000000;//TODO add transparency to fluids & mix it
+        return FluidUtil.getFluidColor(stack) | 0xFF000000;//TODO add transparency to fluids & mix it
     }
 
     default int defTint() {

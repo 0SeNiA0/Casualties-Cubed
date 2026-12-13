@@ -10,13 +10,12 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.network.NetworkEvent;
 import net.zaharenko424.casualties_cubed.CasualtiesCubedTags;
 import net.zaharenko424.casualties_cubed.PlayerHealthProvider;
 import net.zaharenko424.casualties_cubed.config.ServerConfig;
-import net.zaharenko424.casualties_cubed.fluid_system.MedicalFluidType;
-import net.zaharenko424.casualties_cubed.fluid_system.MultiFluidTankHandler;
-import net.zaharenko424.casualties_cubed.fluid_system.MultiTankHelper;
+import net.zaharenko424.casualties_cubed.fluid_system.MultiFluidHandler;
 import net.zaharenko424.casualties_cubed.item.api.AbstractBandage;
 import net.zaharenko424.casualties_cubed.item.api.IAllowInMedicBags;
 import net.zaharenko424.casualties_cubed.item.api.IBag;
@@ -115,11 +114,10 @@ public class ServerPacketHandler {
         ctx.get().setPacketHandled(true);
     }
 
-    ///FIXME {@link ServerboundUseSyringePacket}
-    public static void handleUseSyringe(ServerboundUseSyringePacket packet, Supplier<NetworkEvent.Context> ctx){
+    public static void handleSyringeInject(ServerboundSyringeInjectPacket packet, Supplier<NetworkEvent.Context> ctx) {
         ctx.get().enqueueWork(() -> {
             ServerPlayer sender = ctx.get().getSender();
-            if (sender == null) return;
+            if (sender == null || packet.multiplier() == 0) return;
 
             Entity entity = sender.level().getEntity(packet.targetId());
             if (!(entity instanceof ServerPlayer target) || sender.distanceToSqr(entity) > TOO_FAR) return;
@@ -138,19 +136,17 @@ public class ServerPacketHandler {
                 int bagSlot = packet.bagSlot();
                 if (bagSlot == -1 || bag.size() <= bagSlot) return;// Bag was not expected / not usable OR too small
 
-                stack = bag.getItem(stack, bagSlot);
+                ItemStack stackInBag = bag.getItem(stack, bagSlot);
+                item = stackInBag.getItem();
+
+                if (!(item instanceof SyringeItem syringe)) return;// Not syringe?
+
+                syringe.inject(sender, target, packet.limb(), packet.multiplier(), stack);
+                bag.setItem(stack, bagSlot, stackInBag);
             }
 
-            if (!(stack.getItem() instanceof MultiTankFluidItem fluidItem)) return;// Not syringe?
-
-            MultiFluidTankHandler handler = fluidItem.getHandler(stack);
-
-            List<FluidStack> fluids = handler.getTank().getFluids();
-            int count = Math.min(packet.amounts().length, fluids.size());
-            for (int i = 0; i < count; i++) {
-                if (Float.isNaN(packet.amounts()[i])) continue;
-
-                MedicalFluidType.inject(target, packet.amounts()[i], packet.limb(), fluids.get(i).getFluid());
+            if (stack.getItem() instanceof SyringeItem syringe) {// Not syringe?
+                syringe.inject(sender, target, packet.limb(), packet.multiplier(), stack);
             }
         });
         ctx.get().setPacketHandled(true);
@@ -434,58 +430,19 @@ public class ServerPacketHandler {
             if (fromStack.isEmpty() || !(fromStack.getItem() instanceof MultiTankFluidItem fromTank)
                     || toStack.isEmpty() || !(toStack.getItem() instanceof MultiTankFluidItem toTank)) return;
 
-            float toTransfer = Math.min(packet.amount(), Math.min(fromTank.getHandler(fromStack).getTank().getTotalFluid(), toTank.getHandler(toStack).getTank().getFreeSpace()));
+            float toTransfer = Math.min(packet.amount(), Math.min(fromTank.getHandler(fromStack).totalFluid(), toTank.getHandler(toStack).freeSpace()));
 
             if (toTransfer < 1) return;
 
-            List<FluidStack> drained = MultiTankHelper.drain(fromStack, toTransfer, false);
+            List<FluidStack> drained = fromTank.getHandler(fromStack).drainProportional(toTransfer, IFluidHandler.FluidAction.EXECUTE);
+            MultiFluidHandler toHandler = toTank.getHandler(toStack);
             for (FluidStack stack : drained) {
-                MultiTankHelper.addFluid(toStack, stack.getAmount(), stack);
+                toHandler.fillDecimal(stack, IFluidHandler.FluidAction.EXECUTE);
             }
 
             menu.broadcastChanges();
         });
         context.setPacketHandled(true);
-    }
-
-    public static void handleExchangeItemInBag(ServerboundExchangeItemInBagPacket packet, Supplier<NetworkEvent.Context> ctx){
-        ctx.get().enqueueWork(() -> {
-            ServerPlayer sender = ctx.get().getSender();
-            if (sender == null) return;
-            if (!ServerConfig.ALLOW_BAG_IN_HEALTH_SCREEN.get()) return;
-
-            ItemStack trg = packet.target();
-            if (packet.bag().getItem() instanceof IBag iBag) {
-                List<ItemStack> items = iBag.getItems(packet.bag());
-
-                // Find the used item and remove/damage it
-                items.set(packet.slot(),trg);
-
-                // Save the updated inventory back to the bag
-                iBag.setItems(packet.bag(), items);
-
-                // Update the bag in the player hand
-                sender.setItemInHand(packet.offhand() ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND, packet.bag());
-            }
-        });
-        ctx.get().setPacketHandled(true);
-    }
-
-    public static void handleExchangeItemInHand(ServerboundExchangeItemInHandPacket packet, Supplier<NetworkEvent.Context> ctx){
-        ctx.get().enqueueWork(() -> {
-            ServerPlayer sender = ctx.get().getSender();
-            if (sender == null) return;
-
-            ItemStack trg = packet.target();
-            if (trg != null) {
-                if (packet.offhand()) {
-                    sender.setItemInHand(InteractionHand.OFF_HAND, trg);
-                }else {
-                    sender.setItemInHand(InteractionHand.MAIN_HAND, trg);
-                }
-            }
-        });
-        ctx.get().setPacketHandled(true);
     }
 
     public static void handleSwapItems(ServerboundSwapItemsPacket packet, Supplier<NetworkEvent.Context> ctx) {

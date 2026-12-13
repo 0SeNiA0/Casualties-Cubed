@@ -221,7 +221,7 @@ public class HealthInfoBoxWidget extends AbstractWidget {
         } else happinessImg.texture(HealthInfoBoxWidget.happiness[5]);
         happinessImg.tint = glowColor;
         happinessImg.render(guiGraphics, partialTick);
-        happinessText.component(Component.literal(String.format("%.2f", happiness)));
+        happinessText.component(Component.literal(String.format("%.1f", happiness)));
         renderFlashingText(happinessText, guiGraphics, glowColor, happiness <= -75);
 
         energyText.component(Component.literal(Math.round(data.energy()) + "%"));

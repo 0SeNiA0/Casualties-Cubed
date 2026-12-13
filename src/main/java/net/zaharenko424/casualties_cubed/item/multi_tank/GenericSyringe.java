@@ -8,6 +8,7 @@ import java.util.function.Supplier;
 public class GenericSyringe extends SyringeItem {
 
     protected final int capacity;
+    protected final float injectSpeedMultiplier;
     protected final Supplier<? extends Fluid> defFluid;
 
     public GenericSyringe(int capacity) {
@@ -19,13 +20,23 @@ public class GenericSyringe extends SyringeItem {
     }
 
     public GenericSyringe(int capacity, Supplier<? extends Fluid> defFluid) {
+        this(capacity, capacity, defFluid);
+    }
+
+    public GenericSyringe(int capacity, float injectSpeedMultiplier, Supplier<? extends Fluid> defFluid) {
         this.capacity = capacity;
+        this.injectSpeedMultiplier = injectSpeedMultiplier;
         this.defFluid = defFluid;
     }
 
     @Override
     public int getCapacity() {
         return capacity;
+    }
+
+    @Override
+    public float getInjectSpeedMultiplier() {
+        return injectSpeedMultiplier;
     }
 
     @Override

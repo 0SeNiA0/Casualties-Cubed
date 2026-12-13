@@ -95,13 +95,13 @@ public class ModItems {
     public static final RegistryObject<GenericPillBottle> ANTIDEPRESSANT_BOTTLE = ITEMS.register("antidepressant_bottle", () -> new GenericPillBottle(140, 20, ModFluids.ANTIDEPRESSANTS));
     public static final RegistryObject<GenericPillBottle> ANTIBIOTICS_BOTTLE = ITEMS.register("antibiotics_bottle", () -> new GenericPillBottle(ModFluids.ANTIBIOTICS));
     public static final RegistryObject<Mindwipe> MINDWIPE = ITEMS.register("mindwipe", Mindwipe::new);
-    public static final RegistryObject<AntiserumInjectorItem> ANTISERUM_SYRINGE = ITEMS.register("antiserum_syringe", AntiserumInjectorItem::new);
+    public static final RegistryObject<AntiserumSyringe> ANTISERUM_SYRINGE = ITEMS.register("antiserum_syringe", AntiserumSyringe::new);
     public static final RegistryObject<GenericPillBottle> ANTIRAD_BOTTLE = ITEMS.register("antirad_bottle", () -> new GenericPillBottle(ModFluids.ANTIRAD));
     public static final RegistryObject<GenericPillBottle> SLEEPING_PILLS = ITEMS.register("sleeping_pills_packet", () -> new GenericPillBottle(25, 5, ModFluids.SLEEPING_PILLS));
-    public static final RegistryObject<ProcoagulantInjectorItem> PROCOAGULANT_SYRINGE = ITEMS.register("procoagulant_syringe", ProcoagulantInjectorItem::new);
+    public static final RegistryObject<ProcoagulantSyringe> PROCOAGULANT_SYRINGE = ITEMS.register("procoagulant_syringe", ProcoagulantSyringe::new);
     public static final RegistryObject<CombatPenItem> COMBAT_PEN = ITEMS.register("combat_pen", CombatPenItem::new);
     //clotting mush
-    public static final RegistryObject<StreptokinaseInjectorItem> STREPTOKINASE_SYRINGE = ITEMS.register("streptokinase_syringe", StreptokinaseInjectorItem::new);
+    public static final RegistryObject<StreptokinaseSyringe> STREPTOKINASE_SYRINGE = ITEMS.register("streptokinase_syringe", StreptokinaseSyringe::new);
 
     // ============================================== Fluid containers ============================================== //
 
@@ -152,7 +152,7 @@ public class ModItems {
     public static final RegistryObject<Item> HEAT_PACK = ITEMS.register("heat_pack", HeatPackItem::new);
     public static final RegistryObject<Item> TWEEZERS = ITEMS.register("tweezers", TweezersItem::new);
     public static final RegistryObject<BloodBagItem> BLOOD_BAG = ITEMS.register("blood_bag", BloodBagItem::new);
-    public static final RegistryObject<GenericSyringe> IV_BAG = ITEMS.register("iv_bag", () -> new GenericSyringe(750, ModFluids.SALINE));
+    public static final RegistryObject<GenericSyringe> IV_BAG = ITEMS.register("iv_bag", () -> new GenericSyringe(750, 80, ModFluids.SALINE));
     public static final RegistryObject<AntisepticSprayItem> ANTISEPTIC_BOTTLE = ITEMS.register("antiseptic_bottle", AntisepticSprayItem::new);
     public static final RegistryObject<GenericBottle> BLEACH_JUG = ITEMS.register("bleach_jug", () -> new GenericBottle(1500, ModFluids.BLEACH));
 

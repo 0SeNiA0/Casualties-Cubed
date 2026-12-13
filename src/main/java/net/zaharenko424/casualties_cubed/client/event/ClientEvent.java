@@ -65,8 +65,8 @@ public class ClientEvent {
         if (fromStack.isEmpty() || !(fromStack.getItem() instanceof MultiTankFluidItem fromTank)
                 || toStack.isEmpty() || !(toStack.getItem() instanceof MultiTankFluidItem toTank)) return;
 
-        if (toTank.getHandler(toStack).getTank().getFreeSpace() == 0
-                || fromTank.getHandler(fromStack).getTank().getTotalFluid() == 0) return;
+        if (toTank.getHandler(toStack).isFull()
+                || fromTank.getHandler(fromStack).isEmpty()) return;
 
         Minecraft.getInstance().pushGuiLayer(new FluidExchangeScreen(containerScreen, hovered.getItem(), fromStack, hovered.index));
 
@@ -208,7 +208,7 @@ public class ClientEvent {
         ItemStack carried = screen.getMenu().getCarried();
         ItemStack hovered = slot.getItem();
         if (carried.getItem() instanceof MultiTankFluidItem from && hovered.getItem() instanceof MultiTankFluidItem to){
-            if (from.getHandler(carried).getTank().getTotalFluid() == 0 || to.getHandler(hovered).getTank().getFreeSpace() == 0) return;
+            if (from.getHandler(carried).isEmpty() || to.getHandler(hovered).isFull()) return;
 
             GuiGraphics guiGraphics = event.getGuiGraphics();
             int mouseX = event.getMouseX();

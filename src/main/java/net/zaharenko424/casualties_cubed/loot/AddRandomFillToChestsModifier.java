@@ -16,7 +16,6 @@ import net.minecraftforge.common.loot.IGlobalLootModifier;
 import net.minecraftforge.common.loot.LootModifier;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
-import net.zaharenko424.casualties_cubed.fluid_system.MultiTankHelper;
 import net.zaharenko424.casualties_cubed.item.multi_tank.MultiTankFluidItem;
 import net.zaharenko424.casualties_cubed.registry.ModFluids;
 import org.jetbrains.annotations.NotNull;
@@ -58,7 +57,7 @@ public class AddRandomFillToChestsModifier extends LootModifier {
         if (stack.getItem() instanceof MultiTankFluidItem vial) {
             RandomSource random = lootContext.getRandom();
             RegistryObject<Fluid>[] allowedFluids = ModFluids.FLUIDS.getEntries().toArray(new RegistryObject[]{});
-            float capacity = MultiTankHelper.getCapacity(stack);
+            float capacity = vial.getCapacity();
             float origCap = capacity;
             do {
                 float addamount = random.nextFloat() * 50;

@@ -9,8 +9,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.zaharenko424.casualties_cubed.client.gui.AbstractContainerScreenExt;
-import net.zaharenko424.casualties_cubed.fluid_system.MultiTankHelper;
+import net.zaharenko424.casualties_cubed.fluid_system.MultiFluidHandler;
 import net.zaharenko424.casualties_cubed.item.multi_tank.MultiTankFluidItem;
 import net.zaharenko424.casualties_cubed.network.ModNetwork;
 import net.zaharenko424.casualties_cubed.network.packet.ServerboundTransferFluidPacket;
@@ -56,12 +57,13 @@ public class FluidExchangeScreen extends Screen {
         int barX = width / 2 - barWidth / 2;
         int barY = height / 2;
 
-        if (fromItem.getItem() instanceof MultiTankFluidItem) {
-            sourceAmount = MultiTankHelper.getFilledTotal(fromItem);
+        if (fromItem.getItem() instanceof MultiTankFluidItem item) {
+            sourceAmount = item.getHandler(fromItem).totalFluid();
         }
-        if (toItem.getItem() instanceof MultiTankFluidItem) {
-            float cap = MultiTankHelper.getCapacity(toItem);
-            float filled = MultiTankHelper.getFilledTotal(toItem);
+        if (toItem.getItem() instanceof MultiTankFluidItem item) {
+            MultiFluidHandler handler = item.getHandler(toItem);
+            float cap = handler.getTankCapacity(0);
+            float filled = handler.totalFluid();
             targetCapacity = cap - filled;
         }
 
@@ -111,13 +113,14 @@ public class FluidExchangeScreen extends Screen {
         if (fromStack.isEmpty() || !(fromStack.getItem() instanceof MultiTankFluidItem fromTank)
                 || toStack.isEmpty() || !(toStack.getItem() instanceof MultiTankFluidItem toTank)) return;
 
-        float toTransfer = Math.min(amount, Math.min(fromTank.getHandler(fromStack).getTank().getTotalFluid(), toTank.getHandler(toStack).getTank().getFreeSpace()));
+        float toTransfer = Math.min(amount, Math.min(fromTank.getHandler(fromStack).totalFluid(), toTank.getHandler(toStack).freeSpace()));
 
         if (toTransfer < 1) return;
 
-        List<FluidStack> drained = MultiTankHelper.drain(fromStack, toTransfer, false);
+        List<FluidStack> drained = fromTank.getHandler(fromStack).drainProportional(toTransfer, IFluidHandler.FluidAction.EXECUTE);
+        MultiFluidHandler toHandler = toTank.getHandler(toStack);
         for (FluidStack stack : drained) {
-            MultiTankHelper.addFluid(toStack, stack.getAmount(), stack);
+            toHandler.fillDecimal(stack, IFluidHandler.FluidAction.EXECUTE);
         }
     }
 

@@ -6,7 +6,7 @@ import net.zaharenko424.casualties_cubed.registry.ModFluids;
 public class CombatPenItem extends AutoInjectorItem {
 
     @Override
-    public int getInjectAmount() {
+    public float getInjectAmount() {
         return 100;
     }
 

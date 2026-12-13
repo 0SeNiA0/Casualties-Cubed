@@ -2,7 +2,6 @@ package net.zaharenko424.casualties_cubed.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.FloatArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
@@ -22,17 +21,18 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.RegistryObject;
 import net.minecraftforge.server.command.EnumArgument;
 import net.zaharenko424.casualties_cubed.PlayerHealthProvider;
-import net.zaharenko424.casualties_cubed.fluid_system.MultiTankHelper;
 import net.zaharenko424.casualties_cubed.item.multi_tank.MultiTankFluidItem;
 import net.zaharenko424.casualties_cubed.limbs.Limb;
 import net.zaharenko424.casualties_cubed.limbs.LimbStatistics;
 import net.zaharenko424.casualties_cubed.limbs.PlayerHealthData;
 import net.zaharenko424.casualties_cubed.limbs.Stat;
 import net.zaharenko424.casualties_cubed.registry.ModFluids;
+import net.zaharenko424.casualties_cubed.util.FluidUtil;
 
 import java.util.Arrays;
 import java.util.Collection;
@@ -238,7 +238,7 @@ public class ModCommands {
                         .then(Commands.literal("fillfluid")
                                 .then(Commands.argument("fluid", ResourceLocationArgument.id())
                                         .suggests(MED_FLUIDS)
-                                        .then(Commands.argument("amount", IntegerArgumentType.integer())
+                                        .then(Commands.argument("amount", FloatArgumentType.floatArg(0, 10000))
                                                 .executes(ctx -> {
                                                     ResourceLocation id = ResourceLocationArgument.getId(ctx, "fluid");
                                                     ServerPlayer serverplayer = ctx.getSource().getPlayer();
@@ -254,15 +254,15 @@ public class ModCommands {
                                                     }
 
                                                     ItemStack itemStack = serverplayer.getItemInHand(InteractionHand.MAIN_HAND);
-                                                    if (itemStack.isEmpty() || !(itemStack.getItem() instanceof MultiTankFluidItem)) {
+                                                    if (itemStack.isEmpty() || !(itemStack.getItem() instanceof MultiTankFluidItem item)) {
                                                         ctx.getSource().sendFailure(Component.translatable("commands.casualties_cubed.fillfluid.error.no_item"));
                                                         return 1;
                                                     }
 
-                                                    int amount = IntegerArgumentType.getInteger(ctx, "amount");
-                                                    MultiTankHelper.addFluid(itemStack, amount, new FluidStack(fluid.get(), amount));
+                                                    float amount = FloatArgumentType.getFloat(ctx, "amount");
+                                                    float added = item.getHandler(itemStack).fillDecimal(FluidUtil.setAmount(new FluidStack(fluid.get(), 0), amount), IFluidHandler.FluidAction.EXECUTE);
                                                     ctx.getSource().sendSuccess(() ->
-                                                            Component.translatable("commands.casualties_cubed.fillfluid.success", amount, id), true);
+                                                            Component.translatable("commands.casualties_cubed.fillfluid.success", added, id), true);
                                                     return 1;
                                                 })
                                         )

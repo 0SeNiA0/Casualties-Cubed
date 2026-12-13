@@ -1,4 +1,4 @@
-package net.zaharenko424.casualties_cubed.client.gui.minigames;
+package net.zaharenko424.casualties_cubed.client.gui.minigame;
 
 public class SawHandObject extends HandObject {
 

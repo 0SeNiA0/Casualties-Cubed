@@ -8,7 +8,7 @@ import java.util.function.Supplier;
 public class GenericBottle extends BottleItem {
 
     protected final int capacity;
-    protected final int drinkAmount;
+    protected final float drinkAmount;
     protected final Supplier<? extends Fluid> defFluid;
 
     public GenericBottle(int capacity) {
@@ -23,11 +23,11 @@ public class GenericBottle extends BottleItem {
         this(capacity, 100, defFluid);
     }
 
-    public GenericBottle(Supplier<? extends Fluid> defFluid, int drinkAmount) {
+    public GenericBottle(Supplier<? extends Fluid> defFluid, float drinkAmount) {
         this(500, drinkAmount, defFluid);
     }
 
-    public GenericBottle(int capacity, int drinkAmount, Supplier<? extends Fluid> defFluid) {
+    public GenericBottle(int capacity, float drinkAmount, Supplier<? extends Fluid> defFluid) {
         this.capacity = capacity;
         this.drinkAmount = drinkAmount;
         this.defFluid = defFluid;
@@ -39,7 +39,7 @@ public class GenericBottle extends BottleItem {
     }
 
     @Override
-    public int getDrinkingAmount() {
+    public float getDrinkingAmount() {
         return drinkAmount;
     }
 

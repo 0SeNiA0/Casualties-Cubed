@@ -1,8 +1,8 @@
 package net.zaharenko424.casualties_cubed.client;
 
-import net.zaharenko424.casualties_cubed.client.gui.minigames.BandageMinigameScreen;
-import net.zaharenko424.casualties_cubed.client.gui.minigames.InjectMingameScreen;
-import net.zaharenko424.casualties_cubed.client.gui.minigames.ShrapnelMinigameScreen;
+import net.zaharenko424.casualties_cubed.client.gui.minigame.BandageMinigameScreen;
+import net.zaharenko424.casualties_cubed.client.gui.minigame.SyringeMinigameScreen;
+import net.zaharenko424.casualties_cubed.client.gui.minigame.ShrapnelMinigameScreen;
 import net.zaharenko424.casualties_cubed.limbs.Limb;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.InteractionHand;
@@ -20,10 +20,10 @@ public class MinigameOpener {
     }
 
     public static void OpenSyringeMinigame(Player target, ItemStack stack, @Nullable Limb limb, InteractionHand hand){
-        Minecraft.getInstance().setScreen(new InjectMingameScreen(Minecraft.getInstance().screen, target,stack,limb,hand));
+        Minecraft.getInstance().setScreen(new SyringeMinigameScreen(Minecraft.getInstance().screen, target,stack,limb,hand));
     }
-    public static void OpenSyringeMinigame(Player target, ItemStack stack,ItemStack bagStack,int slot, @Nullable Limb limb, InteractionHand hand){
-        Minecraft.getInstance().setScreen(new InjectMingameScreen(Minecraft.getInstance().screen, target,stack,bagStack,slot,limb,hand));
+    public static void OpenSyringeMinigame(Player target, ItemStack stack, int slot, @Nullable Limb limb, InteractionHand hand){
+        Minecraft.getInstance().setScreen(new SyringeMinigameScreen(Minecraft.getInstance().screen, target,stack, slot,limb,hand));
     }
 
     public static void OpenShrapnelMinigame(Player target, @Nullable Limb limb){

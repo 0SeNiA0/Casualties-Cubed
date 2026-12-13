@@ -26,7 +26,7 @@ import net.minecraftforge.fluids.capability.templates.FluidTank;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
 import net.minecraftforge.network.PacketDistributor;
-import net.zaharenko424.casualties_cubed.fluid_system.MultiFluidTankHandler;
+import net.zaharenko424.casualties_cubed.fluid_system.MultiFluidHandler;
 import net.zaharenko424.casualties_cubed.menu.MedicalMixerMenu;
 import net.zaharenko424.casualties_cubed.network.ModNetwork;
 import net.zaharenko424.casualties_cubed.network.packet.ClientboundFluidSyncPacket;
@@ -295,7 +295,7 @@ public class MedicalMixerBlockEntity extends BlockEntity implements MenuProvider
         for (int i = 0; i < tankList.size() && i < Tanks.length; i++) {
             CompoundTag tankTag = tankList.getCompound(i);
 
-            MultiFluidTankHandler.dataFix(tankTag);
+            MultiFluidHandler.dataFix(tankTag);
 
             Tanks[i].readFromNBT(tankTag);
         }

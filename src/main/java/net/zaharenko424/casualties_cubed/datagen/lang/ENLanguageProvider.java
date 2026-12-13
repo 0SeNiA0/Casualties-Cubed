@@ -245,7 +245,7 @@ public class ENLanguageProvider extends LanguageProvider {
         addGuiO("shrapnel_instruction", "Slowly extract shrapnel from thie limb. Use tweezers to ignore the speed restriction");
         addGuiO("cpr_instruction1", "Preform chest compressions to the rythm of the timer.");
         addGuiO("cpr_instruction2", "Don't mess up.");
-        addGuiO("bandage_instruction1", "Wrap the bandage around the limb to stop the bleeding.");
+        addGuiO("bandage_instruction1", "Click and drag the dressing around the limb to bandage.");
         addGuiO("bandage_instruction2", " You dont have to use the entire bandage.");
         addGuiO("amputation_instruction", "Saw through the limb to complete the amputation.");
         addGuiO("minigame.bandage", "Bandage");

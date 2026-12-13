@@ -1,4 +1,4 @@
-package net.zaharenko424.casualties_cubed.client.gui.minigames;
+package net.zaharenko424.casualties_cubed.client.gui.minigame;
 
 import net.zaharenko424.casualties_cubed.CasualtiesCubed;
 import net.zaharenko424.casualties_cubed.limbs.Limb;

@@ -10,28 +10,31 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.zaharenko424.casualties_cubed.fluid_system.MedicalFluidType;
-import net.zaharenko424.casualties_cubed.fluid_system.MultiTankHelper;
+import net.zaharenko424.casualties_cubed.fluid_system.MultiFluidHandler;
+import net.zaharenko424.casualties_cubed.item.api.IAllowInMedicBags;
 import net.zaharenko424.casualties_cubed.registry.ModSounds;
+import net.zaharenko424.casualties_cubed.util.FluidUtil;
 
 import java.util.List;
 import java.util.function.Supplier;
 
-public class GenericPillBottle extends MultiTankFluidItem {
+public class GenericPillBottle extends MultiTankFluidItem implements IAllowInMedicBags {
 
     protected final int capacity;
-    protected final int useAmount;
+    protected final float useAmount;
     protected final Supplier<? extends Fluid> defFluid;
 
     public GenericPillBottle(Supplier<? extends Fluid> defFluid) {
         this(100, 20, defFluid);
     }
 
-    public GenericPillBottle(int useAmount, Supplier<? extends Fluid> defFluid) {
+    public GenericPillBottle(float useAmount, Supplier<? extends Fluid> defFluid) {
         this(100, useAmount, defFluid);
     }
 
-    public GenericPillBottle(int capacity, int useAmount, Supplier<? extends Fluid> defFluid) {
+    public GenericPillBottle(int capacity, float useAmount, Supplier<? extends Fluid> defFluid) {
         super(new Item.Properties().stacksTo(1).food(new FoodProperties.Builder().alwaysEat().build()));
         this.capacity = capacity;
         this.useAmount = useAmount;
@@ -43,7 +46,7 @@ public class GenericPillBottle extends MultiTankFluidItem {
         return capacity;
     }
 
-    public int getUseAmount() {
+    public float getUseAmount() {
         return useAmount;
     }
 
@@ -53,16 +56,17 @@ public class GenericPillBottle extends MultiTankFluidItem {
     }
 
     @Override
-    public ItemStack finishUsingItem(ItemStack pStack, Level pLevel, LivingEntity pLivingEntity) {
-        if (!(pLivingEntity instanceof ServerPlayer player)) return pStack;
+    public ItemStack finishUsingItem(ItemStack stack, Level pLevel, LivingEntity pLivingEntity) {
+        if (!(pLivingEntity instanceof ServerPlayer player)) return stack;
 
-        int max = (int) Math.min(MultiTankHelper.getFilledTotal(pStack), getUseAmount());
-        List<FluidStack> drained = MultiTankHelper.drain(pStack, max, player.isCreative());
+        MultiFluidHandler handler = getHandler(stack);
+        float max = Math.min(handler.totalFluid(), getUseAmount());
+        List<FluidStack> drained = handler.drainProportional(max, player.isCreative() ? IFluidHandler.FluidAction.SIMULATE : IFluidHandler.FluidAction.EXECUTE);
         for (FluidStack fs : drained) {
-            MedicalFluidType.ingest(player, fs.getAmount(), fs.getFluid());
+            MedicalFluidType.ingest(player, FluidUtil.amount(fs), fs.getRawFluid());
         }
 
-        return pStack;
+        return stack;
     }
 
     @Override

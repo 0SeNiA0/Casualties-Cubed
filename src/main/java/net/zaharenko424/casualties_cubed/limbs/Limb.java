@@ -65,6 +65,10 @@ public enum Limb {
         };
     }
 
+    public static Limb handFromArm(HumanoidArm arm) {
+        return arm == HumanoidArm.RIGHT ? RIGHT_HAND : LEFT_HAND;
+    }
+
     public static Limb getFromHand(InteractionHand hand, Player player) {
         HumanoidArm arm = player.getMainArm();
         if (hand == InteractionHand.MAIN_HAND) {

@@ -71,10 +71,10 @@ public class WidgetHelper {
         }
 
         VertexConsumer vertexconsumer = Minecraft.getInstance().renderBuffers().bufferSource().getBuffer(renderType);
-        vertexconsumer.vertex(matrix4f, minX, minY, z).color(color);
-        vertexconsumer.vertex(matrix4f, minX, maxY, z).color(color);
-        vertexconsumer.vertex(matrix4f, maxX, maxY, z).color(color);
-        vertexconsumer.vertex(matrix4f, maxX, minY, z).color(color);
+        vertexconsumer.vertex(matrix4f, minX, minY, z).color(color).endVertex();
+        vertexconsumer.vertex(matrix4f, minX, maxY, z).color(color).endVertex();
+        vertexconsumer.vertex(matrix4f, maxX, maxY, z).color(color).endVertex();
+        vertexconsumer.vertex(matrix4f, maxX, minY, z).color(color).endVertex();
     }
 
     public static int drawCenteredString(GuiGraphics graphics, Font font, String text, float x, float y, int color, boolean shadow) {

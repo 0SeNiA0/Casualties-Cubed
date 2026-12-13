@@ -1,6 +1,6 @@
 package net.zaharenko424.casualties_cubed.client.ticksounds;
 
-import net.zaharenko424.casualties_cubed.client.gui.minigames.InjectMingameScreen;
+import net.zaharenko424.casualties_cubed.client.gui.minigame.SyringeMinigameScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.sounds.SoundEvent;
@@ -31,18 +31,17 @@ public class SyringeTickSound extends AbstractTickableSoundInstance {
         this.x = (float) Minecraft.getInstance().player.getX();
         this.y = (float) Minecraft.getInstance().player.getY();
         this.z = (float) Minecraft.getInstance().player.getZ();
-        if (!(Minecraft.getInstance().screen instanceof InjectMingameScreen)){
+        if (!(Minecraft.getInstance().screen instanceof SyringeMinigameScreen)){
             done = true;
             stop();
         }
     }
 
-    public void setDone(boolean done) {
-        this.done = done;
+    public void setVolume(float volume) {
+        this.volume = volume;
     }
 
-    public void setPitch(float v){
-        this.pitch = v;
+    public void setPitch(float pitch) {
+        this.pitch = pitch;
     }
-
 }

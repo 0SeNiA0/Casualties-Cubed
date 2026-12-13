@@ -4,16 +4,11 @@ import net.minecraft.world.item.ItemStack;
 import net.zaharenko424.casualties_cubed.item.api.FluidTint;
 import net.zaharenko424.casualties_cubed.registry.ModFluids;
 
-public class AntiserumInjectorItem extends AutoInjectorItem implements FluidTint {
-
-    @Override
-    public int getInjectAmount() {
-        return 50;
-    }
+public class StreptokinaseSyringe extends AutoInjectorItem implements FluidTint {
 
     @Override
     public ItemStack withDefFluid() {
-        return withFluid(ModFluids.ANTISERUM);
+        return withFluid(ModFluids.STREPTOKINASE);
     }
 
     @Override
