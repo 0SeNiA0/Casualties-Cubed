@@ -14,7 +14,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
@@ -62,6 +61,7 @@ import net.zaharenko424.casualties_cubed.registry.ModBlocks;
 import net.zaharenko424.casualties_cubed.registry.ModFluids;
 import net.zaharenko424.casualties_cubed.registry.ModGameRules;
 import net.zaharenko424.casualties_cubed.registry.ModItems;
+import net.zaharenko424.casualties_cubed.util.Util;
 
 import java.util.List;
 import java.util.Optional;
@@ -417,8 +417,7 @@ public class CommonEvent {
             if (!helmet.isEmpty()) {
                 if (helmet.is(ModItems.SIMPLE_EAR_PROTECTION.get())) {
                     distScale *= .25f;
-                } else if (helmet.is(Tags.Items.ARMORS_HELMETS) && helmet.getItem() instanceof ArmorItem armor
-                        && armor.getDefense() > 1) distScale *= .75f;
+                } else if (helmet.is(Tags.Items.ARMORS_HELMETS) && Util.getArmor(helmet, EquipmentSlot.HEAD) > 1) distScale *= .75f;
             }
 
             float finalDistanceScale = Mth.clamp(distScale, 0, 1);

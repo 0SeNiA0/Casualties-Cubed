@@ -9,8 +9,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ItemStack;
 import net.zaharenko424.casualties_cubed.CasualtiesCubed;
 import net.zaharenko424.casualties_cubed.client.gui.StatusSprites;
 import net.zaharenko424.casualties_cubed.config.ServerConfig;
@@ -18,6 +16,7 @@ import net.zaharenko424.casualties_cubed.limbs.Limb;
 import net.zaharenko424.casualties_cubed.limbs.LimbStatistics;
 import net.zaharenko424.casualties_cubed.limbs.PlayerHealthData;
 import net.zaharenko424.casualties_cubed.util.ColorUtil;
+import net.zaharenko424.casualties_cubed.util.Util;
 import org.joml.Vector3f;
 
 import java.util.EnumMap;
@@ -206,22 +205,15 @@ public class LimbWidget extends AbstractWidget {
         Minecraft mc = Minecraft.getInstance();
 
         if (!woundMode.getAsBoolean()) {
-            ItemStack stack = target.getItemBySlot(limb.slot);
-            int protection;
-            if (stack.isEmpty() || !(stack.getItem() instanceof ArmorItem armor)) {
-                protection = 0;
-            } else {
-                protection = armor.getDefense();
-            }
-
-            int color = ColorUtil.getRedToGreenColor((float) protection / limb.maxProtection());
+            float protection = Util.getArmor(target.getItemBySlot(limb.slot), limb.slot);
+            int color = ColorUtil.getRedToGreenColor(protection / limb.maxProtection());
             RenderSystem.setShaderColor(FastColor.ARGB32.red(color) / 255f, FastColor.ARGB32.green(color) / 255f, FastColor.ARGB32.blue(color) / 255f, 1F);
             guiGraphics.blit(baseTxt, getX(), getY(), 0, 0, this.width, this.height, this.txt_width, this.txt_height);
 
             RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
             guiGraphics.blit(borderTxt, getX(), getY(), 0, 0, this.width, this.height, txt_width, txt_height);
 
-            String str = String.valueOf(protection);
+            String str = Util.ONE_OPTIONAL.format(protection);
             guiGraphics.drawString(mc.font, str, getX() + width / 2 - mc.font.width(str) / 2, getY() + height / 2 - mc.font.lineHeight / 2, -16777216, false);
             return;
         }

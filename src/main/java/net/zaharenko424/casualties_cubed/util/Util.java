@@ -1,12 +1,15 @@
 package net.zaharenko424.casualties_cubed.util;
 
+import com.google.common.collect.Multimap;
 import net.minecraft.client.Minecraft;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.DistExecutor;
@@ -101,6 +104,26 @@ public class Util {
         if (instance != null) instance.removeModifier(modifierId);
     }
 
+    public static float getArmor(ItemStack stack, EquipmentSlot slot) {
+        Multimap<Attribute, AttributeModifier> modifiers = stack.getAttributeModifiers(slot);
+        float armor = 0;
+        for (AttributeModifier modifier : modifiers.get(Attributes.ARMOR)) {
+            if (modifier.getOperation() == AttributeModifier.Operation.ADDITION)//ignore non addition as other ops rely on context
+                armor = (float) (armor + modifier.getAmount());
+        }
+        return armor;
+    }
+
+    public static float getToughness(ItemStack stack, EquipmentSlot slot) {
+        Multimap<Attribute, AttributeModifier> modifiers = stack.getAttributeModifiers(slot);
+        float toughness = 0;
+        for (AttributeModifier modifier : modifiers.get(Attributes.ARMOR_TOUGHNESS)) {
+            if (modifier.getOperation() == AttributeModifier.Operation.ADDITION)//ignore non addition as other ops rely on context
+                toughness = (float) (toughness + modifier.getAmount());
+        }
+        return toughness;
+    }
+
     public static String formatDuration(int totalSeconds) {
         int hours = totalSeconds / 3600;
         int minutes = (totalSeconds % 3600) / 60;
@@ -113,11 +136,5 @@ public class Util {
         } else {
             return hours + "h " + minutes + "m " + seconds + "s";
         }
-    }
-
-    public static boolean tagsEqual(CompoundTag a, CompoundTag b) {
-        if (a == null && b == null) return true;
-        if (a == null || b == null) return false;
-        return a.equals(b);
     }
 }

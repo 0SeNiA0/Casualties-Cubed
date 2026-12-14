@@ -15,7 +15,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.phys.AABB;
@@ -428,64 +427,48 @@ public class HitboxEvents {
         switch (limb) {
             case HEAD -> {
                 ItemStack item = player.getItemBySlot(EquipmentSlot.HEAD);
-                if (item.getItem() instanceof ArmorItem armor) {
-                    armPoints = armor.getDefense() * ServerConfig.HELMET_ARMOR_SCALE.get().floatValue();
-                    tough = armor.getToughness();
-                    prot = item.getEnchantmentLevel(Enchantments.ALL_DAMAGE_PROTECTION);
-                    fprot = item.getEnchantmentLevel(Enchantments.FIRE_PROTECTION);
-                    pprot = item.getEnchantmentLevel(Enchantments.PROJECTILE_PROTECTION);
-                    expprot = item.getEnchantmentLevel(Enchantments.BLAST_PROTECTION);
-                }
+                armPoints = net.zaharenko424.casualties_cubed.util.Util.getArmor(item, EquipmentSlot.HEAD) * ServerConfig.HELMET_ARMOR_SCALE.get().floatValue();
+                tough = net.zaharenko424.casualties_cubed.util.Util.getToughness(item, EquipmentSlot.HEAD);
+                prot = item.getEnchantmentLevel(Enchantments.ALL_DAMAGE_PROTECTION);
+                fprot = item.getEnchantmentLevel(Enchantments.FIRE_PROTECTION);
+                pprot = item.getEnchantmentLevel(Enchantments.PROJECTILE_PROTECTION);
+                expprot = item.getEnchantmentLevel(Enchantments.BLAST_PROTECTION);
             }
-            case UPPER_LEFT_ARM, LOWER_LEFT_ARM, UPPER_RIGHT_ARM, LOWER_RIGHT_ARM, LEFT_HAND, RIGHT_HAND -> {
+            case UPPER_LEFT_ARM, LOWER_LEFT_ARM, UPPER_RIGHT_ARM, LOWER_RIGHT_ARM, LEFT_HAND, RIGHT_HAND, THORAX -> {
                 ItemStack item = player.getItemBySlot(EquipmentSlot.CHEST);
                 float scalar = 0.5f;
                 if (item.is(CasualtiesCubedTags.Item.ARMOR_CHEST_ONLY))
                     scalar = 0;
                 else if (item.is(CasualtiesCubedTags.Item.ARMOR_FULL_ARM))
                     scalar = 1;
-                if (item.getItem() instanceof ArmorItem armor) {
-                    armPoints = armor.getDefense() * scalar * ServerConfig.CHESTPLATE_ARMOR_SCALE.get().floatValue();
-                    tough = armor.getToughness();
-                    prot = item.getEnchantmentLevel(Enchantments.ALL_DAMAGE_PROTECTION);
-                    fprot = item.getEnchantmentLevel(Enchantments.FIRE_PROTECTION);
-                    pprot = item.getEnchantmentLevel(Enchantments.PROJECTILE_PROTECTION);
-                    expprot = item.getEnchantmentLevel(Enchantments.BLAST_PROTECTION);
-                }
-            }
-            case THORAX -> {
-                ItemStack item = player.getItemBySlot(EquipmentSlot.CHEST);
-                if (item.getItem() instanceof ArmorItem armor) {
-                    armPoints = armor.getDefense() * ServerConfig.CHESTPLATE_ARMOR_SCALE.get().floatValue();
-                    tough = armor.getToughness();
-                    prot = item.getEnchantmentLevel(Enchantments.ALL_DAMAGE_PROTECTION);
-                    fprot = item.getEnchantmentLevel(Enchantments.FIRE_PROTECTION);
-                    pprot = item.getEnchantmentLevel(Enchantments.PROJECTILE_PROTECTION);
-                    expprot = item.getEnchantmentLevel(Enchantments.BLAST_PROTECTION);
-                }
+
+                if (limb == Limb.THORAX) scalar = 1;
+
+                armPoints = net.zaharenko424.casualties_cubed.util.Util.getArmor(item, EquipmentSlot.CHEST) * scalar * ServerConfig.CHESTPLATE_ARMOR_SCALE.get().floatValue();
+                tough = net.zaharenko424.casualties_cubed.util.Util.getToughness(item, EquipmentSlot.CHEST);
+                prot = item.getEnchantmentLevel(Enchantments.ALL_DAMAGE_PROTECTION);
+                fprot = item.getEnchantmentLevel(Enchantments.FIRE_PROTECTION);
+                pprot = item.getEnchantmentLevel(Enchantments.PROJECTILE_PROTECTION);
+                expprot = item.getEnchantmentLevel(Enchantments.BLAST_PROTECTION);
             }
             case UPPER_RIGHT_LEG, LOWER_RIGHT_LEG, UPPER_LEFT_LEG, LOWER_LEFT_LEG -> {
                 ItemStack item = player.getItemBySlot(EquipmentSlot.LEGS);
-                if (item.getItem() instanceof ArmorItem armor) {
-                    armPoints = armor.getDefense() * ServerConfig.LEG_ARMOR_SCALE.get().floatValue();
-                    tough = armor.getToughness();
-                    prot = item.getEnchantmentLevel(Enchantments.ALL_DAMAGE_PROTECTION);
-                    fprot = item.getEnchantmentLevel(Enchantments.FIRE_PROTECTION);
-                    pprot = item.getEnchantmentLevel(Enchantments.PROJECTILE_PROTECTION);
-                    expprot = item.getEnchantmentLevel(Enchantments.BLAST_PROTECTION);
-                }
+                armPoints = net.zaharenko424.casualties_cubed.util.Util.getArmor(item, EquipmentSlot.LEGS) * ServerConfig.LEG_ARMOR_SCALE.get().floatValue();
+                tough = net.zaharenko424.casualties_cubed.util.Util.getToughness(item, EquipmentSlot.LEGS);
+                prot = item.getEnchantmentLevel(Enchantments.ALL_DAMAGE_PROTECTION);
+                fprot = item.getEnchantmentLevel(Enchantments.FIRE_PROTECTION);
+                pprot = item.getEnchantmentLevel(Enchantments.PROJECTILE_PROTECTION);
+                expprot = item.getEnchantmentLevel(Enchantments.BLAST_PROTECTION);
             }
             case RIGHT_FOOT, LEFT_FOOT -> {
                 ItemStack item = player.getItemBySlot(EquipmentSlot.FEET);
-                if (item.getItem() instanceof ArmorItem armor) {
-                    armPoints = armor.getDefense() * ServerConfig.BOOTS_ARMOR_SCALE.get().floatValue();
-                    tough = armor.getToughness();
-                    prot = item.getEnchantmentLevel(Enchantments.ALL_DAMAGE_PROTECTION);
-                    fprot = item.getEnchantmentLevel(Enchantments.FIRE_PROTECTION);
-                    pprot = item.getEnchantmentLevel(Enchantments.PROJECTILE_PROTECTION);
-                    expprot = item.getEnchantmentLevel(Enchantments.BLAST_PROTECTION);
-                    ff = item.getEnchantmentLevel(Enchantments.FALL_PROTECTION);
-                }
+                armPoints = net.zaharenko424.casualties_cubed.util.Util.getArmor(item, EquipmentSlot.FEET) * ServerConfig.BOOTS_ARMOR_SCALE.get().floatValue();
+                tough = net.zaharenko424.casualties_cubed.util.Util.getToughness(item, EquipmentSlot.FEET);
+                prot = item.getEnchantmentLevel(Enchantments.ALL_DAMAGE_PROTECTION);
+                fprot = item.getEnchantmentLevel(Enchantments.FIRE_PROTECTION);
+                pprot = item.getEnchantmentLevel(Enchantments.PROJECTILE_PROTECTION);
+                expprot = item.getEnchantmentLevel(Enchantments.BLAST_PROTECTION);
+                ff = item.getEnchantmentLevel(Enchantments.FALL_PROTECTION);
             }
             default -> {
                 return damage;
