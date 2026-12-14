@@ -11,6 +11,7 @@
     "MessageArgumentMixin",
     "ServerLevelMixin",
     "ServerPacketListenerMixin",
+    "criterion.PlayerPredicateMixin",
     "entity.ArrowMixin",
     "entity.BeeMixin",
     "entity.CaveSpiderMixin",
@@ -30,9 +31,9 @@
     "client.MixinItemRenderer",
     "client.MixinSplashManager",
     "client.MouseHandlerMixin",
+    "mod.thirst.ThirstBarRendererMixin",
     "sound.LevelRendererMixin",
-    "sound.MultiplayerGameModeMixin",
-    "mod.thirst.ThirstBarRendererMixin"
+    "sound.MultiplayerGameModeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

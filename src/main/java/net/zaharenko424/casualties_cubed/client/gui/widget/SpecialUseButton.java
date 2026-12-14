@@ -32,7 +32,7 @@ public class SpecialUseButton extends ImageButton {
         super(80, 30, new RenderableImage(TEX, 80, 30), button -> {
             Limb limb = ((SpecialUseButton)button).limbWidget.limb();
             LimbStatistics stats = data.getLimb(limb);
-            if (stats.isTourniquet()) {
+            if (stats.hasTourniquet()) {
                 ModNetwork.CHANNEL.sendToServer(new ServerboundMedicalActionPacket(target.getId(), limb, MedicalAction.REMOVE_TOURNIQUET));
             } else if (stats.shrapnel() > 0) {
                 Minecraft.getInstance().setScreen(new ShrapnelMinigameScreen(Minecraft.getInstance().screen, target, limb, false));
@@ -56,7 +56,7 @@ public class SpecialUseButton extends ImageButton {
         if (limbWidget == null) return false;
 
         LimbStatistics stats = data.getLimb(limbWidget.limb());
-        return stats.isTourniquet() || stats.shrapnel() > 0 || stats.hasSplint() || stats.dislocationTimer() > 0;
+        return stats.hasTourniquet() || stats.shrapnel() > 0 || stats.hasSplint() || stats.dislocationTimer() > 0;
     }
 
     @Override
@@ -91,7 +91,7 @@ public class SpecialUseButton extends ImageButton {
 
         Component comp;
         LimbStatistics stats = data.getLimb(limbWidget.limb());
-        if (stats.isTourniquet()) {
+        if (stats.hasTourniquet()) {
             comp = StatusSprites.TOURNIQUET.comp;
         } else if (stats.shrapnel() > 0) {
             comp = StatusSprites.SHRAPNEL.comp;

@@ -40,11 +40,9 @@ public abstract class LanguageProvider extends net.minecraftforge.common.data.La
     }
 
     protected void addAdvancement(String key, String title, String description) {
-        key = "advancements." + key;//TODO add modid eventually...
-        //key = "advancements." + modid + "." + key;
+        key = "advancements." + modid + "." + key;
         add(key + ".title", title);
-        add(key + ".descr", description);//TODO rename eventually.
-        //add(key + ".description", description);
+        add(key + ".description", description);
     }
 
     protected void addAttribute(RegistryObject<Attribute> attribute, String value) {

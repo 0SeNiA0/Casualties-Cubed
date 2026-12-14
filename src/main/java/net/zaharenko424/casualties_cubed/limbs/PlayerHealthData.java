@@ -706,7 +706,7 @@ public class PlayerHealthData {
         limb = limb.getConnectedTo();
 
         while (limb != Limb.THORAX && limb != Limb.ABDOMEN) {
-            if (getLimb(limb).isTourniquet()) return true;
+            if (getLimb(limb).hasTourniquet()) return true;
             limb = limb.getConnectedTo();
         }
 
@@ -924,7 +924,7 @@ public class PlayerHealthData {
 
             stats.update(player);
 
-            if (!stats.isTourniquet() && !isUnderTourniquet(limb)) totalBleedSpeed += stats.bleedRate();
+            if (!stats.hasTourniquet() && !isUnderTourniquet(limb)) totalBleedSpeed += stats.bleedRate();
             averagePain = Math.max(stats.pain() - currentAdrenaline * 0.5f, averagePain);
             totalInfection += stats.infection();
 
@@ -1239,7 +1239,7 @@ public class PlayerHealthData {
         }
         bloodOxygen = Mth.clamp(bloodOxygen, 0, 100);
 
-        bloodViscosity = Util.moveTowards(Util.TICK_TO_SEC * 0.05f, bloodPercentage, 0);
+        bloodViscosity = Util.moveTowards(Util.TICK_TO_SEC * 0.05f, bloodViscosity, 0);
         bloodViscosity = Mth.clamp(bloodViscosity, -100, 100);
 
         bloodVolume = Util.moveTowards(bloodRegenSpeed() * Util.TICK_TO_SEC, bloodVolume, 5);
@@ -1560,7 +1560,7 @@ public class PlayerHealthData {
             LimbStatistics stats;
             for (Limb limb : Limb.values()) {
                 stats = getLimb(limb);
-                if (stats.getSkinHealth() > 100 - radiationSickness * 0.5f) {
+                if (stats.skinHealth() > 100 - radiationSickness * 0.5f) {
                     stats.addSkinHealth(-Util.TICK_TO_SEC * 0.2f);
                 }
             }
@@ -2018,7 +2018,7 @@ public class PlayerHealthData {
                 source.getInventory().add(new ItemStack(ModItems.SPLINT.get()));
             }
             case REMOVE_TOURNIQUET -> {
-                if (!stats.isTourniquet()) return;
+                if (!stats.hasTourniquet()) return;
 
                 stats.setTourniquet(false);
                 ItemHandlerHelper.giveItemToPlayer(source, new ItemStack(ModItems.TOURNIQUET.get()));
@@ -2082,7 +2082,7 @@ public class PlayerHealthData {
         LimbStatistics stats;
         for (Limb limb : limbStats.keySet()) {
             stats = limbStats.get(limb);
-            if (stats.isTourniquet()) {
+            if (stats.hasTourniquet()) {
                 ItemHandlerHelper.giveItemToPlayer(player, new ItemStack(ModItems.TOURNIQUET.get()));
             }
             if (stats.hasSplint()) {

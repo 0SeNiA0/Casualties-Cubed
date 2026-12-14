@@ -250,9 +250,9 @@ public class HealthInfoBoxWidget extends AbstractWidget {
         muscleText.component(Component.literal(Math.round(stats.muscleHealth()) + ""));
         renderFlashingText(muscleText, guiGraphics, glowColor, stats.muscleHealth() < 10);
 
-        renderTintedFilledImage(skinBar, guiGraphics, partialTick, glowColor, stats.getSkinHealth() * 0.01f);
-        skinText.component(Component.literal(Math.round(stats.getSkinHealth()) + ""));
-        renderFlashingText(skinText, guiGraphics, glowColor, stats.getSkinHealth() < 10);
+        renderTintedFilledImage(skinBar, guiGraphics, partialTick, glowColor, stats.skinHealth() * 0.01f);
+        skinText.component(Component.literal(Math.round(stats.skinHealth()) + ""));
+        renderFlashingText(skinText, guiGraphics, glowColor, stats.skinHealth() < 10);
 
         renderTintedFilledImage(forceBarImg, guiGraphics, partialTick, glowColor, stats.totalForce());
         forceText.component(Component.literal(Math.round(stats.totalForce() * 100) + ""));

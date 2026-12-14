@@ -22,7 +22,7 @@ public class TourniquetItem extends ItemWithDescription implements ISimpleMedica
         if (limb == Limb.THORAX || limb == Limb.ABDOMEN) return;
         target.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).ifPresent(data -> {
             LimbStatistics stats = data.getLimb(limb);
-            if (stats.isTourniquet()) return;
+            if (stats.hasTourniquet()) return;
 
             stats.setTourniquet(true);
 

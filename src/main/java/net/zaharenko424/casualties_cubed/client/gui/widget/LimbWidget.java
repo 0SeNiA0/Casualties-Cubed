@@ -315,7 +315,7 @@ public class LimbWidget extends AbstractWidget {
         }
 
         setShake(stats.pain() / 100f);
-        setBorder_red(1 - (stats.getSkinHealth() / 100f));
+        setBorder_red(1 - (stats.skinHealth() / 100f));
         setBase_red(1 - (stats.muscleHealth() / 100f));
 
         float bleed = stats.totalBleedRate();
@@ -331,7 +331,7 @@ public class LimbWidget extends AbstractWidget {
         setSubSpriteVisible(StatusSprites.SHRAPNEL, stats.shrapnel() > 0);
         setSubSpriteVisible(StatusSprites.SPLINT, stats.hasSplint());
         setSubSpriteVisible(StatusSprites.DISLOCATION, stats.dislocationTimer() > 0);
-        setSubSpriteVisible(StatusSprites.TOURNIQUET, stats.isTourniquet());
+        setSubSpriteVisible(StatusSprites.TOURNIQUET, stats.hasTourniquet());
         setSubSpriteVisible(StatusSprites.CHILLED, stats.isChilled());
     }
 }

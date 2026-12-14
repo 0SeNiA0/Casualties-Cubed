@@ -41,6 +41,25 @@ public class ENLanguageProvider extends LanguageProvider {
     protected void addTranslations() {
         addLimbs();
 
+        addAdvancement("root", "Casualties³", "Welcome to Casualties: Cubed!");
+        addAdvancement("small_medibag", "A little something to store medicine in", "Obtain a small medical bag");
+        addAdvancement("medium_medibag", "Double the size!", "Obtain a medium medical bag");
+        addAdvancement("large_medibag", "Field Medic", "Obtain a large medical bag");
+        addAdvancement("step_on_toxirock", "Something feels... off?", "You probably shouldn't stay here for too long..\n§7(Hidden Advancement)");
+        addAdvancement("essential_equipment", "Essential equipment", "Various pieces of equipment that could save your life");
+        addAdvancement("auto_pump", "An electrical heart", "Will keep the blood pumping. Until the batteries run out that is, so either be prepared or make sure that your heart doesnt stop.\n§7(Hidden Advancement)");
+        addAdvancement("auto_pump_use", "Lucky you", "Now just gotta fix whatever caused this and find some epinephrine.\n§7(Hidden Advancement)");
+        addAdvancement("splint", "Perfect for broken bones", "Obtain a Splint. It significantly accelerates fractured bone healing!");
+        addAdvancement("bone_welding_tool", "Advanced splint", "For a low low price of burning yourself you can fix almost any fractures instantly! (we are not responsible for bones being welded in wrong shape or order)\n§7(Hidden Advancement)");
+        addAdvancement("tourniquet", "On Tour, No Circulation", "Obtain a Tourniquet. Great for temporary patches, while you get somewhere safe.");
+        addAdvancement("tweezers", "Shear Precision", "Obtain Tweezers. An essential tool for shrapnel.");
+        addAdvancement("brown_cap", "Peculiar mushroom", "Obtain a Brown Cap");
+        addAdvancement("brown_cap_mush", "This doesn't look edible..", "Although, if other options run out...");
+        addAdvancement("exp_treatment", "To gamble or not to gamble?", "Where did you even get this from? This was only supposed to be synthesized for testing. Actually, we'll just count this as an.. \"extension\" of the test, go on.\n§7(Hidden Advancement)");
+        addAdvancement("true_hardcore", "True Hardcore", "This isn't very good for our casualties³ statistics.. but at least we are getting some good data.\n§7(Hidden Advancement)");
+        addAdvancement("medical_mixer", "Mixing the chemicals", "Create a medical mixer, an essential for most advanced utilities! Including fent...");
+        addAdvancement("first_death", "One Of Many", "Experience your first death");
+
         addBlockFromId(ModBlocks.BROWN_CAP);
         addBlockFromId(ModBlocks.GLOW_FRUIT_BUSH);
         addBlockFromId(ModBlocks.EXPIE_PLUSHY);

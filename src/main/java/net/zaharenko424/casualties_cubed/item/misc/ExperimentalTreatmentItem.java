@@ -137,7 +137,7 @@ public class ExperimentalTreatmentItem extends Item implements IAllowInMedicBags
         } else if (roll <= .79) {
             LimbStatistics stats = data.getLimb(Limb.weigtedRandomLimb());
             stats.pain(150);
-            stats.setSkinHealth(0);
+            stats.skinHealth(0);
             stats.muscleHealth(0);
         } else if (roll <= .84) {
             data.shock(50);
@@ -182,7 +182,7 @@ public class ExperimentalTreatmentItem extends Item implements IAllowInMedicBags
             LimbStatistics stats;
             for (Limb limb : Limb.values()) {
                 stats = data.getLimb(limb);
-                stats.setSkinHealth(100);
+                stats.skinHealth(100);
                 stats.boneHealTimer(0);
                 stats.dislocationTimer(0);
             }

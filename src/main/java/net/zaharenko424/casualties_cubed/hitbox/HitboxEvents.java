@@ -255,7 +255,7 @@ public class HitboxEvents {
             damage_treshold -= 10;
         }
         float musclepenalty = (100 - stats.muscleHealth()) / 100 * -10;
-        float skinpenalty = (100 - stats.getSkinHealth()) / 100 * -5;
+        float skinpenalty = (100 - stats.skinHealth()) / 100 * -5;
         damage_treshold += musclepenalty + skinpenalty;
         if (damage >= damage_treshold / 2) {
             if (Math.random() > damage / (damage_treshold)) return false;
@@ -276,7 +276,7 @@ public class HitboxEvents {
             for (Limb limb1 : limbList) {
                 stats = data.getLimb(limb1);
 
-                stats.setSkinHealth(0);
+                stats.skinHealth(0);
                 stats.bleedRate(1);//will set to max
                 stats.pain(200);
                 data.adrenaline(Math.max(data.adrenaline(), 125));
@@ -548,7 +548,7 @@ public class HitboxEvents {
     }
 
     private static void damageSkinOrMuscle(PlayerHealthData data, Limb limb, LimbStatistics stats, float passDamage) {
-        if (stats.getSkinHealth() == 0) {
+        if (stats.skinHealth() == 0) {
             stats.addMuscleHealth(-passDamage * 5);
         } else {
             stats.addMuscleHealth(-passDamage * 3.5f);

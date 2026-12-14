@@ -128,7 +128,7 @@ public class ModCommands {
                                                                         LimbStatistics stats = data.getLimb(limb);
                                                                         switch (raw) {
                                                                             case "skinhealth" ->
-                                                                                    stats.setSkinHealth(value);
+                                                                                    stats.skinHealth(value);
                                                                             case "musclehealth" ->
                                                                                     stats.muscleHealth(value);
                                                                             case "pain" ->

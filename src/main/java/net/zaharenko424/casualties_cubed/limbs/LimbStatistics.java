@@ -29,7 +29,6 @@ public class LimbStatistics {
     private float boneHealTimer = 0f;//
     private float dislocationTimer = 0f;
     private int shrapnel = 0;//
-    /// THIS IS PER TICK for whateve reason
     private float bleedRate = 0f;
     private float bandageSlowAmount;
     private float pain = 0f;//
@@ -52,15 +51,15 @@ public class LimbStatistics {
         this.limb = limb;
     }
 
-    public float getSkinHealth() {
+    public float skinHealth() {
         return skinHealth;
     }
 
     public void addSkinHealth(float skinHealth) {
-        setSkinHealth(this.skinHealth + skinHealth);
+        skinHealth(this.skinHealth + skinHealth);
     }
 
-    public void setSkinHealth(float skinHealth) {
+    public void skinHealth(float skinHealth) {
         if (amputated) return;
 
         skinHealth = Mth.clamp(skinHealth, 0, 100);
@@ -242,7 +241,7 @@ public class LimbStatistics {
     public void bleedRate(float bleedRate) {
         if (amputated) return;
 
-        bleedRate = Mth.clamp(bleedRate, 0, MAX_BLEED_RATE / 60 * (1 - getSkinHealth() / 100));
+        bleedRate = Mth.clamp(bleedRate, 0, MAX_BLEED_RATE / 60 * (1 - skinHealth() / 100));
         if (this.bleedRate == bleedRate) return;
 
         this.bleedRate = bleedRate;
@@ -250,7 +249,7 @@ public class LimbStatistics {
     }
 
     public float totalBleedRate() {
-        return isTourniquet() || data.isUnderTourniquet(limb) ? 0 : bleedRate;
+        return hasTourniquet() || data.isUnderTourniquet(limb) ? 0 : bleedRate;
     }
 
     public float bandageSlowAmount() {
@@ -300,7 +299,7 @@ public class LimbStatistics {
         syncNeeded = true;
     }
 
-    public boolean isTourniquet() {
+    public boolean hasTourniquet() {
         return tourniquet;
     }
 
@@ -312,7 +311,7 @@ public class LimbStatistics {
         syncNeeded = true;
     }
 
-    public float getTourniquetTimer() {
+    public float tourniquetTimer() {
         return tourniquetTimer;
     }
 
