@@ -139,7 +139,11 @@ public class HealthScreen extends Screen {
         left.init();
         addRenderableWidget(left);
 
-        addRenderableWidget(healthBox);
+        boolean chipActive = localPlayer.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).map(h -> h.chip().isActive()).orElse(false);
+        if (chipActive) {
+            addRenderableWidget(healthBox);
+            healthBox.init(this);
+        }
         addRenderableWidget(specialUseButton);
         addRenderableWidget(cprButton);
         cprButton.visible = target.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).map(h -> h.consciousness() < 10).orElse(false);
@@ -151,8 +155,10 @@ public class HealthScreen extends Screen {
         int y = this.height - MoodleManager.MOODLE_SIZE - 1;
         addWidget(MoodleManager.HEALTH_PANEL_BUTTON);
 
-        switchMode.offset.set(6 + 11 + 134, 6 + 24 + 203, 0);
-        addRenderableWidget(switchMode);
+        if (chipActive) {
+            switchMode.offset.set(6 + 11 + 134, 6 + 24 + 203, 0);
+            addRenderableWidget(switchMode);
+        }
 
         switchMainHandButton.offset.set(width - 12, y - 32 - 2 - 32 - 2 - 12, 0);
         addRenderableWidget(switchMainHandButton);
@@ -162,8 +168,6 @@ public class HealthScreen extends Screen {
 
         workoutButton.offset.set(width - 16, y - 32 - 2 - 16, 0);
         addRenderableWidget(workoutButton);
-
-        healthBox.init(this);
     }
 
     @Override
@@ -210,7 +214,7 @@ public class HealthScreen extends Screen {
 
     private void drawECG(GuiGraphics graphics) {
         PlayerHealthData data = PlayerHealthData.of(Minecraft.getInstance().player).orElse(null);
-        if (data == null) return;
+        if (data == null || data.chip().isInactive()) return;
 
         int width = 120;
         int height = 25;

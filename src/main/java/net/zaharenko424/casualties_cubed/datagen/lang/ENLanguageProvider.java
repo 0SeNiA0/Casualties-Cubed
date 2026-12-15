@@ -298,6 +298,13 @@ public class ENLanguageProvider extends LanguageProvider {
         addMoodle("focused.title3", "FOCUSED");
         addMoodle("focused.description3", "&oBoth of us die today. One, just a little later than the other.");
 
+        addMoodle("tachycardia.title", "Tachycardia");
+        addMoodle("tachycardia.description", "Your heart rate feels abnormally high.");
+        addMoodle("bradycardia.title", "Bradycardia");
+        addMoodle("bradycardia.description", "Your heart rate feels abnormally low.");
+        addMoodle("palpitations.title", "Palpitations");
+        addMoodle("palpitations.description", "You feel your heart pounding out of your chest. Are you just anxious, or is something horribly wrong?");
+
         addMoodle("last_stand.title", "Last stand");
         addMoodle("last_stand.description", "You're not going down that easily. Something deep inside you compels you to push through.");
 

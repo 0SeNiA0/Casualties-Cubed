@@ -1,6 +1,7 @@
 package net.zaharenko424.casualties_cubed.config;
 
 import net.minecraftforge.common.ForgeConfigSpec;
+import net.zaharenko424.casualties_cubed.limbs.ChipState;
 
 public class ServerConfig {
 
@@ -51,6 +52,8 @@ public class ServerConfig {
     public static final ForgeConfigSpec.BooleanValue NO_WEIGHT;
     public static final ForgeConfigSpec.BooleanValue DO_TEMP_CHANGE;
     public static final ForgeConfigSpec.DoubleValue MAX_DAMAGE;
+
+    public static final ForgeConfigSpec.EnumValue<ChipState> INITIAL_CHIP_STATE;
 
     public static final ForgeConfigSpec.BooleanValue PHYS_INTEGRATION;
 
@@ -200,6 +203,11 @@ public class ServerConfig {
         MAX_DAMAGE = BUILDER
                 .comment("If the damage is >= the specified value, it will not be handled by the mod.")
                 .defineInRange("maxDamage", 10000, 0, Float.MAX_VALUE);
+
+
+        INITIAL_CHIP_STATE = BUILDER
+                .comment("The chip state that will be initially set to every player when they join / respawn.")
+                .defineEnum("initialChipState", ChipState.ACTIVE);
 
 
         BUILDER.push("Integrations");

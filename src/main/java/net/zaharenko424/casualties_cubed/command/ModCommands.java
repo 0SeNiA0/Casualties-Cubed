@@ -27,10 +27,7 @@ import net.minecraftforge.registries.RegistryObject;
 import net.minecraftforge.server.command.EnumArgument;
 import net.zaharenko424.casualties_cubed.PlayerHealthProvider;
 import net.zaharenko424.casualties_cubed.item.multi_tank.MultiTankFluidItem;
-import net.zaharenko424.casualties_cubed.limbs.Limb;
-import net.zaharenko424.casualties_cubed.limbs.LimbStatistics;
-import net.zaharenko424.casualties_cubed.limbs.PlayerHealthData;
-import net.zaharenko424.casualties_cubed.limbs.Stat;
+import net.zaharenko424.casualties_cubed.limbs.*;
 import net.zaharenko424.casualties_cubed.registry.ModFluids;
 import net.zaharenko424.casualties_cubed.util.FluidUtil;
 
@@ -180,6 +177,7 @@ public class ModCommands {
                                                     builder.suggest("disfigured");
                                                     builder.suggest("thirst");
                                                     builder.suggest("hunger");
+                                                    builder.suggest("chipState");
                                                     return builder.buildFuture();
                                                 })
                                                 .then(Commands.argument("value", FloatArgumentType.floatArg())
@@ -210,6 +208,7 @@ public class ModCommands {
                                                                     case "disfigured" -> h.disfigured(value > 0);
                                                                     case "thirst" -> h.thirst(value);
                                                                     case "hunger" -> h.hunger(value);
+                                                                    case "chipState" -> h.chip(ChipState.values()[(int) (value % 3)]);
                                                                     default ->
                                                                             ctx.getSource().sendFailure(Component.translatable("commands.casualties_cubed.error.unknown_field", field));
                                                                 }

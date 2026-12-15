@@ -147,6 +147,8 @@ public class PlayerHealthData {
     private float terrifiedLevel;
     private float focusedLevel;
 
+    private ChipState chipState = ServerConfig.INITIAL_CHIP_STATE.get();
+
     public final Antidepressants antidepressants = new Antidepressants(this);
     public final Painkillers painkillers = new Painkillers(this);
     public final Vomiter vomiter = new Vomiter(this);
@@ -471,7 +473,11 @@ public class PlayerHealthData {
     }
 
     public ChipState chip() {
-        return ChipState.ACTIVE;
+        return chipState;
+    }
+
+    public void chip(ChipState state) {
+        this.chipState = state;
     }
 
     public boolean isConscious() {
@@ -2251,6 +2257,8 @@ public class PlayerHealthData {
         nbt.putFloat("focusedLevel", focusedLevel);
         nbt.putBoolean("ragdolled", isRagdolled);
 
+        nbt.putString("chipState", chipState.name());
+
         // Serialize limb data as a list
         ListTag limbList = new ListTag();
         CompoundTag limbTag;
@@ -2388,6 +2396,8 @@ public class PlayerHealthData {
         curSleep = nbt.contains("curSleep", Tag.TAG_STRING) ? SleepQuality.valueOf(nbt.getString("curSleep")) : SleepQuality.OKAY;
         terrifiedLevel = nbt.getFloat("terrifiedLevel");
         focusedLevel = nbt.getFloat("focusedLevel");
+
+        if (nbt.contains("chipState")) chipState = ChipState.valueOf(nbt.getString("chipState"));
 
         ListTag limbList = nbt.getList("LimbStats", Tag.TAG_COMPOUND);
         CompoundTag limbTag;

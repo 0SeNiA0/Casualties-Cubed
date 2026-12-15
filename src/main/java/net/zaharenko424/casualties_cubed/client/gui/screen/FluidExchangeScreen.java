@@ -5,6 +5,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
@@ -68,7 +69,7 @@ public class FluidExchangeScreen extends Screen {
         }
 
         int color = 0xFFFFFFFF;
-        MaxSlider = Math.min(sourceAmount, targetCapacity);
+        MaxSlider = Math.min(Mth.ceil(sourceAmount), targetCapacity);//extract slightly more so that you don't leave < 1 amount in container
 
         // draw slider bar
         pGuiGraphics.fill(barX, barY, barX + barWidth, barY + 8, 0xFF444444);
