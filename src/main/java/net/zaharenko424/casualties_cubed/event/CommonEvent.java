@@ -54,6 +54,7 @@ import net.zaharenko424.casualties_cubed.fluid_system.MedicalFluidType;
 import net.zaharenko424.casualties_cubed.limbs.Limb;
 import net.zaharenko424.casualties_cubed.limbs.LimbStatistics;
 import net.zaharenko424.casualties_cubed.limbs.PlayerHealthData;
+import net.zaharenko424.casualties_cubed.mixin.ExplosionAccess;
 import net.zaharenko424.casualties_cubed.network.ModNetwork;
 import net.zaharenko424.casualties_cubed.network.packet.ClientboundAmputateRestrictionSyncPacket;
 import net.zaharenko424.casualties_cubed.network.packet.ClientboundBlindnessViewSyncPacket;
@@ -371,18 +372,17 @@ public class CommonEvent {
         return nearest;
     }
 
-    private static final float HEARING_DISTANCE = 20;
-
     @SubscribeEvent
     public static void onExplosionDetonate(ExplosionEvent.Detonate event) {
         Level level = event.getLevel();
         if (level.isClientSide()) return;// 1. This logic must run on the server
 
         Vec3 explosionPos = event.getExplosion().getPosition();
+        float radius = ((ExplosionAccess)event.getExplosion()).getRadius() * 2;
 
         // 2. Create a bounding box 32 blocks in every direction from the explosion
         // This is a fast, efficient first-pass check.
-        AABB checkBounds = new AABB(new BlockPos((int) explosionPos.x, (int) explosionPos.y, (int) explosionPos.z)).inflate(HEARING_DISTANCE);
+        AABB checkBounds = new AABB(new BlockPos((int) explosionPos.x, (int) explosionPos.y, (int) explosionPos.z)).inflate(radius);
 
         // 3. Get all players within that box
         double dist;
@@ -392,12 +392,12 @@ public class CommonEvent {
 
             // 4. Check the precise spherical distance
             dist = player.position().distanceTo(explosionPos);
-            if (dist > HEARING_DISTANCE) {
-                continue; // Player was in the corner of the AABB but > 20 blocks away
+            if (dist > radius) {
+                continue; // Player was in the corner of the AABB but > radius blocks away
             }
 
             //check line of sight
-            distScale = (float) Math.pow(1 - dist / HEARING_DISTANCE, 2f);
+            distScale = (float) Math.pow(1 - dist / radius, 2f);
             if (!hasLineOfSight(level, player, explosionPos)) {
                 distScale /= 2;
             } else distScale += .1f;
