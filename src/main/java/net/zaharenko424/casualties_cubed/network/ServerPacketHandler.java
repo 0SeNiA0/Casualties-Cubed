@@ -1,6 +1,8 @@
 package net.zaharenko424.casualties_cubed.network;
 
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
@@ -13,7 +15,6 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.network.NetworkEvent;
 import net.zaharenko424.casualties_cubed.CasualtiesCubedTags;
-import net.zaharenko424.casualties_cubed.PlayerHealthProvider;
 import net.zaharenko424.casualties_cubed.config.ServerConfig;
 import net.zaharenko424.casualties_cubed.fluid_system.MultiFluidHandler;
 import net.zaharenko424.casualties_cubed.item.api.AbstractBandage;
@@ -26,6 +27,7 @@ import net.zaharenko424.casualties_cubed.limbs.Limb;
 import net.zaharenko424.casualties_cubed.limbs.LimbStatistics;
 import net.zaharenko424.casualties_cubed.limbs.PlayerHealthData;
 import net.zaharenko424.casualties_cubed.network.packet.*;
+import net.zaharenko424.casualties_cubed.util.Util;
 
 import java.util.List;
 import java.util.function.Supplier;
@@ -64,8 +66,10 @@ public class ServerPacketHandler {
             Entity entity = sender.level().getEntity(packet.targetId());
             if (!(entity instanceof Player target) || sender.distanceToSqr(entity) > TOO_FAR) return;
 
-            target.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).ifPresent(targetData ->
-                    targetData.getLimb(packet.limb()).shrapnel(packet.amount()));
+            PlayerHealthData targetData = PlayerHealthData.nonNullOf(target);
+            if (targetData.isAmputated(packet.limb())) return;// Cant treat missing limb
+
+            targetData.getLimb(packet.limb()).addShrapnel(Mth.clamp(packet.amount(), -1, 1));
         });
         ctx.get().setPacketHandled(true);
     }
@@ -78,21 +82,27 @@ public class ServerPacketHandler {
             Entity entity = sender.level().getEntity(packet.targetId());
             if (!(entity instanceof Player target) || sender.distanceToSqr(entity) > TOO_FAR) return;
 
-            target.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).ifPresent(targetData -> {
-                LimbStatistics stats = targetData.getLimb(packet.limb());
-                RandomSource random = sender.getRandom();
+            PlayerHealthData targetData = PlayerHealthData.nonNullOf(target);
+            if (targetData.isAmputated(packet.limb())) return;// Cant treat missing limb
 
-                stats.addPain((random.nextFloat() + 1) * 6);
-                stats.addMuscleHealth(- (random.nextFloat() + 0.5f) * 2.5f);
-                stats.addSkinHealth(- (random.nextFloat() + 0.5f) * 3.5f);
+            LimbStatistics stats = targetData.getLimb(packet.limb());
+            if (stats.shrapnel() == 0) return;
 
-                targetData.applyBleedDamage(packet.limb(),(random.nextFloat() + 0.5f) / 5,null);
-            });
+            RandomSource random = sender.getRandom();
+
+            stats.addSkinHealth(-(random.nextFloat() * 2 + 4));
+            stats.addBleedRate(Util.CU_BLEED_POINT_L_PER_S * (random.nextFloat() * 0.6f + 0.4f));
+            target.playSound(SoundEvents.GENERIC_HURT);
+            stats.addPain(random.nextFloat() * 7 + 9);
+
+            if (packet.limb() == Limb.HEAD) {
+                targetData.brainHealth(targetData.brainHealth() - random.nextFloat());
+            }
         });
         ctx.get().setPacketHandled(true);
     }
 
-    public static void handleDislocationFix(ServerboundDislocationTryPacket packet, Supplier<NetworkEvent.Context> ctx) {
+    public static void handleHitDislocatedBone(ServerboundHitDislocatedBonePacket packet, Supplier<NetworkEvent.Context> ctx) {
         ctx.get().enqueueWork(() -> {
             ServerPlayer sender = ctx.get().getSender();
             if (sender == null) return;
@@ -100,15 +110,40 @@ public class ServerPacketHandler {
             Entity entity = sender.level().getEntity(packet.targetId());
             if (!(entity instanceof Player target) || sender.distanceToSqr(entity) > TOO_FAR) return;
 
-            PlayerHealthData data = sender.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).orElse(null);
+            PlayerHealthData data = PlayerHealthData.nonNullOf(sender);
             if (data.isAmputated(Limb.UPPER_RIGHT_ARM) && data.isAmputated(Limb.UPPER_LEFT_ARM)) return;// Cant interact without arms
 
-            target.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).ifPresent(targetData -> {
+            PlayerHealthData.of(target).ifPresent(targetData -> {
                 LimbStatistics stats = targetData.getLimb(packet.limb());
-                if (stats.dislocationTimer() == 0) return;
+                if (stats.isAmputated() || stats.dislocationTimer() == 0) return;
 
-                stats.dislocationTimer(packet.dislocationValue());
-                stats.addPain((sender.getRandom().nextFloat() * 20) + 20);
+                RandomSource random = sender.getRandom();
+                stats.addPain(random.nextFloat() * 9 + 15);
+                if (random.nextFloat() > 0.995) {
+                    stats.breakBone(sender, target);
+                }
+            });
+        });
+        ctx.get().setPacketHandled(true);
+    }
+
+    public static void handleAdjustDislocation(ServerboundAdjustDislocationPacket packet, Supplier<NetworkEvent.Context> ctx) {
+        ctx.get().enqueueWork(() -> {
+            ServerPlayer sender = ctx.get().getSender();
+            if (sender == null) return;
+
+            Entity entity = sender.level().getEntity(packet.targetId());
+            if (!(entity instanceof Player target) || sender.distanceToSqr(entity) > TOO_FAR) return;
+
+            PlayerHealthData data = PlayerHealthData.nonNullOf(sender);
+            if (data.isAmputated(Limb.UPPER_RIGHT_ARM) && data.isAmputated(Limb.UPPER_LEFT_ARM)) return;// Cant interact without arms
+
+            PlayerHealthData.of(target).ifPresent(targetData -> {
+                LimbStatistics stats = targetData.getLimb(packet.limb());
+                if (stats.isAmputated() || stats.dislocationTimer() == 0) return;
+
+                stats.addDislocationTimer(packet.diff());
+                if (stats.dislocationTimer() < 3) stats.dislocationTimer(0);
             });
         });
         ctx.get().setPacketHandled(true);
@@ -122,10 +157,10 @@ public class ServerPacketHandler {
             Entity entity = sender.level().getEntity(packet.targetId());
             if (!(entity instanceof ServerPlayer target) || sender.distanceToSqr(entity) > TOO_FAR) return;
 
-            PlayerHealthData data = sender.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).orElse(null);
+            PlayerHealthData data = PlayerHealthData.nonNullOf(sender);
             if (data.isAmputated(Limb.getFromHand(packet.usedHand(), sender))) return;// Cant use amputated limb
 
-            PlayerHealthData targetData = sender == target ? data : target.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).orElse(null);
+            PlayerHealthData targetData = sender == target ? data : PlayerHealthData.nonNullOf(target);
             if (targetData.isAmputated(packet.limb())) return;// Cant treat missing limb
 
             ItemStack stack = sender.getItemInHand(packet.usedHand());
@@ -160,12 +195,12 @@ public class ServerPacketHandler {
             Entity entity = sender.level().getEntity(packet.targetId());
             if (!(entity instanceof Player target) || sender.distanceToSqr(entity) > TOO_FAR) return;
 
-            PlayerHealthData data = sender.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).orElse(null);
+            PlayerHealthData data = PlayerHealthData.nonNullOf(sender);
             if (data.isAmputated(Limb.getFromHand(packet.usedHand(), sender))) return;// Cant use syringe without a hand
 
             if (!(sender.getItemInHand(packet.usedHand()).getItem() instanceof SyringeItem)) return;
 
-            target.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).ifPresent(targetData -> {
+            PlayerHealthData.of(target).ifPresent(targetData -> {
                 RandomSource random = sender.getRandom();
                 LimbStatistics stats = targetData.getLimb(packet.limb());
 
@@ -185,10 +220,10 @@ public class ServerPacketHandler {
             Entity entity = sender.level().getEntity(packet.targetId());
             if (!(entity instanceof ServerPlayer target) || sender.distanceToSqr(entity) > ServerPacketHandler.TOO_FAR) return;
 
-            PlayerHealthData data = sender.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).orElse(null);
+            PlayerHealthData data = PlayerHealthData.nonNullOf(sender);
             if (data.isAmputated(Limb.getFromHand(packet.usedHand(), sender))) return;// Cant use amputated limb
 
-            PlayerHealthData targetData = sender == target ? data : target.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).orElse(null);
+            PlayerHealthData targetData = sender == target ? data : PlayerHealthData.nonNullOf(target);
             if (targetData.isAmputated(packet.limb())) return;// Cant treat missing limb
 
             ItemStack stack = sender.getItemInHand(packet.usedHand());
@@ -225,10 +260,10 @@ public class ServerPacketHandler {
             Entity entity = sender.level().getEntity(packet.targetId());
             if (!(entity instanceof ServerPlayer target) || sender.distanceToSqr(entity) > ServerPacketHandler.TOO_FAR) return;
 
-            PlayerHealthData data = sender.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).orElse(null);
+            PlayerHealthData data = PlayerHealthData.nonNullOf(sender);
             if (data.isAmputated(Limb.getFromHand(packet.usedHand(), sender))) return;// Cant use amputated limb
 
-            PlayerHealthData targetData = sender == target ? data : target.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).orElse(null);
+            PlayerHealthData targetData = sender == target ? data : PlayerHealthData.nonNullOf(target);
             if (targetData.isAmputated(packet.limb())) return;// Cant treat missing limb
 
             ItemStack stack = sender.getItemInHand(packet.usedHand());
@@ -267,7 +302,7 @@ public class ServerPacketHandler {
     }
 
     private static void cauterize(ServerPlayer sender, ServerPlayer target, Limb limb) {
-        target.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).ifPresent(targetData -> {
+        PlayerHealthData.of(target).ifPresent(targetData -> {
             LimbStatistics stats = targetData.getLimb(limb);
             RandomSource random = sender.getRandom();
 
@@ -287,10 +322,10 @@ public class ServerPacketHandler {
             Entity entity = sender.level().getEntity(packet.targetId());
             if (!(entity instanceof Player target) || sender.distanceToSqr(entity) > TOO_FAR) return;
 
-            PlayerHealthData data = sender.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).orElse(null);
+            PlayerHealthData data = PlayerHealthData.nonNullOf(sender);
             if (data.isAmputated(Limb.UPPER_RIGHT_ARM) && data.isAmputated(Limb.UPPER_LEFT_ARM)) return;// Cant interact without arms
 
-            target.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).ifPresent(targetData ->
+            PlayerHealthData.of(target).ifPresent(targetData ->
                     targetData.medicalAction(packet.action(), packet.limb(), sender));
         });
         ctx.get().setPacketHandled(true);
@@ -304,10 +339,10 @@ public class ServerPacketHandler {
             Entity entity = sender.level().getEntity(packet.targetId());
             if (!(entity instanceof Player target) || sender.distanceToSqr(entity) > TOO_FAR) return;
 
-            PlayerHealthData data = sender.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).orElse(null);
+            PlayerHealthData data = PlayerHealthData.nonNullOf(sender);
             if (data.isAmputated(Limb.UPPER_RIGHT_ARM) && data.isAmputated(Limb.UPPER_LEFT_ARM)) return;// Cant interact without arms
 
-            target.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).ifPresent(targetData -> {
+            PlayerHealthData.of(target).ifPresent(targetData -> {
                 RandomSource random = sender.getRandom();
                 LimbStatistics chest = targetData.getLimb(Limb.THORAX);
 
@@ -366,10 +401,9 @@ public class ServerPacketHandler {
             ServerPlayer sender = ctx.get().getSender();
             if (sender == null) return;
 
-            sender.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA)
-                    .ifPresent(data -> {
-                        if (data.consciousness() <= 10) data.kill(sender, true);
-                    });
+            PlayerHealthData.of(sender).ifPresent(data -> {
+                if (data.consciousness() <= 10) data.kill(sender, true);
+            });
         });
         ctx.get().setPacketHandled(true);
     }
@@ -396,7 +430,7 @@ public class ServerPacketHandler {
             ServerPlayer player = ctx.get().getSender();
             if (player == null) return;
 
-            player.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).ifPresent(data -> {
+            PlayerHealthData.of(player).ifPresent(data -> {
                 LimbStatistics stats = data.getLimb(Limb.HEAD);
                 if (stats.dislocationTimer() > 0) stats.addPain(0.3f);
             });
@@ -409,8 +443,7 @@ public class ServerPacketHandler {
             ServerPlayer player = ctx.get().getSender();
             if (player == null || player.isPassenger() || player.isFallFlying() || player.getAbilities().flying) return;
 
-            player.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA)
-                    .ifPresent(PlayerHealthData::onLegUse);
+            PlayerHealthData.of(player).ifPresent(PlayerHealthData::onLegUse);
         });
         ctx.get().setPacketHandled(true);
     }

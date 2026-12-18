@@ -23,7 +23,6 @@ public abstract class MouseHandlerMixin {
         if (!(PhysicsUtil.isPhysicsLoaded() && ServerConfig.SPEC.isLoaded() && ServerConfig.PHYS_INTEGRATION.get())) {
             mc.player.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).ifPresent(data -> {
                 if (!data.isConscious()) ci.cancel();
-
             });
         }
     }

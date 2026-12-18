@@ -340,6 +340,7 @@ public class HealthScreen extends Screen {
     public boolean mouseReleased(double pMouseX, double pMouseY, int pButton) {
         boolean anyConsumed = false;
         for (GuiEventListener listener : children()) {
+            if (listener == specialUseButton && BGmode) continue;
             anyConsumed |= listener.mouseReleased(pMouseX, pMouseY, pButton);
         }
         return anyConsumed;
@@ -354,7 +355,7 @@ public class HealthScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double pMouseX, double pMouseY, int pButton) {
-        if (specialUseButton.visible() && specialUseButton.isMouseOver(pMouseX, pMouseY)) {
+        if (!BGmode && specialUseButton.visible() && specialUseButton.isMouseOver(pMouseX, pMouseY)) {
             return specialUseButton.mouseClicked(pMouseX, pMouseY, pButton);
         }
 

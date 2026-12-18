@@ -1,18 +1,15 @@
 package net.zaharenko424.casualties_cubed.client.gui.minigame;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.zaharenko424.casualties_cubed.CasualtiesCubed;
-import net.zaharenko424.casualties_cubed.PlayerHealthProvider;
 import net.zaharenko424.casualties_cubed.client.gui.StatusSprites;
 import net.zaharenko424.casualties_cubed.client.gui.WidgetHelper;
 import net.zaharenko424.casualties_cubed.client.gui.widget.RenderableImage;
@@ -58,7 +55,7 @@ public class BandageMinigameScreen extends MinigameScreen {
             .fillMode(RenderableImage.FillMode.CLOCKWISE_360);
 
     public BandageMinigameScreen(Screen parent, Player target, ItemStack stack, int slot, Limb limb, InteractionHand hand) {
-        super(Component.translatable("casualties_cubed.gui.minigame.bandage"), parent, target);
+        super(Component.translatable("casualties_cubed.gui.minigame.bandage"), parent, target, Component.translatable("gui.casualties_cubed.bandage_instruction"));
 
         this.stack = stack;
         lastStack = stack;
@@ -82,12 +79,12 @@ public class BandageMinigameScreen extends MinigameScreen {
     }
 
     protected void updateMinigame() {
-        if (!Minecraft.getInstance().player.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).map(PlayerHealthData::isConscious).orElse(true)) {
+        if (!PlayerHealthData.of(localPlayer).map(PlayerHealthData::isConscious).orElse(true)) {
             onClose();
             return;
         }
 
-        stack = Minecraft.getInstance().player.getItemInHand(usedHand);// Grab updated bandage stack or fail trying
+        stack = localPlayer.getItemInHand(usedHand);// Grab updated bandage stack or fail trying
 
         if (stack.getItem() instanceof IBag bag) {
             if (bagSlot == -1 || bagSlot >= bag.size()) {
@@ -113,8 +110,7 @@ public class BandageMinigameScreen extends MinigameScreen {
             return;
         }
 
-        bleedRate = target.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).map(data ->
-                data.getLimb(limb).bleedRate()).orElse(0f);
+        bleedRate = PlayerHealthData.of(target).map(data -> data.getLimb(limb).bleedRate()).orElse(0f);
 
         dragBandage();
         update();
@@ -145,7 +141,7 @@ public class BandageMinigameScreen extends MinigameScreen {
                     bandageAngle -= 360;
                     lastActionAngle -= 360;
                     didWrap = true;
-                    Minecraft.getInstance().player.playSound(ModSounds.BANDAGE_USE.get());
+                    localPlayer.playSound(ModSounds.BANDAGE_USE.get());
                     doBandageAction();
                 } else if (newLastActionAngle > 20) {
                     doBandageAction();
@@ -194,9 +190,7 @@ public class BandageMinigameScreen extends MinigameScreen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.render(graphics, mouseX, mouseY, partialTick);
-
+    public void renderMinigame(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         PoseStack pose = graphics.pose();
         pose.pushPose();
         to1920x1080(pose);
@@ -216,14 +210,8 @@ public class BandageMinigameScreen extends MinigameScreen {
             graphics.blit(StatusSprites.BLEED.tex(), (int) (width / 2f - sizePx / 2), (int) (height / 2f - sizePx / 2 + 10), 0, 0, (int) sizePx, (int) sizePx, (int) sizePx, (int) sizePx);
         }
 
-        renderHand(graphics, partialTick);
-
-        WidgetHelper.drawCenteredComp(graphics, font, Component.translatable("casualties_cubed.gui.bandage_instruction1"), this.width / 2f, 10, -1, false);
-        WidgetHelper.drawCenteredComp(graphics, font, Component.translatable("casualties_cubed.gui.bandage_instruction2"), width / 2f, 20, -1, false);
-        WidgetHelper.drawCenteredComp(graphics, font, Component.translatable("casualties_cubed.gui.minigame_exit"), width / 2f, height * 0.9f, FastColor.ARGB32.color(255, 192, 192, 192), false);
-
         pose.pushPose();
-        pose.translate(width / 3.5f, height / 7.25f, 0);
+        pose.translate(width / 3.5f, height / 5.5f, 0);
         graphics.renderItem(lastStack, 0, 0);
 
         pose.translate(0, -10, 0);

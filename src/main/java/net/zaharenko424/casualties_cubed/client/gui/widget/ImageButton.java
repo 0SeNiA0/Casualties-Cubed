@@ -153,8 +153,6 @@ public class ImageButton implements Renderable, GuiEventListener, NarratableEntr
         return false;
     }
 
-
-
     @Override
     public void setFocused(boolean pFocused) {}
 

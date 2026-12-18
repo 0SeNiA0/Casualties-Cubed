@@ -26,7 +26,7 @@ public class MinigameOpener {
         Minecraft.getInstance().setScreen(new SyringeMinigameScreen(Minecraft.getInstance().screen, target,stack, slot,limb,hand));
     }
 
-    public static void OpenShrapnelMinigame(Player target, @Nullable Limb limb){
-        Minecraft.getInstance().setScreen(new ShrapnelMinigameScreen(Minecraft.getInstance().screen, target,limb,true));
+    public static void OpenShrapnelMinigame(Player target, @Nullable Limb limb, InteractionHand usedHand){
+        Minecraft.getInstance().setScreen(new ShrapnelMinigameScreen(Minecraft.getInstance().screen, target,limb,usedHand));
     }
 }

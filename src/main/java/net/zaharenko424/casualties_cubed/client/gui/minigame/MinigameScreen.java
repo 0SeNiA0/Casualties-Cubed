@@ -15,6 +15,7 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 import net.zaharenko424.casualties_cubed.CasualtiesCubed;
 import net.zaharenko424.casualties_cubed.client.gui.screen.HealthScreen;
+import net.zaharenko424.casualties_cubed.client.gui.widget.RenderableText;
 import net.zaharenko424.casualties_cubed.config.ClientConfig;
 import net.zaharenko424.casualties_cubed.limbs.Limb;
 import net.zaharenko424.casualties_cubed.limbs.PlayerHealthData;
@@ -23,6 +24,8 @@ import net.zaharenko424.casualties_cubed.util.Util;
 import org.joml.Vector2f;
 import org.lwjgl.glfw.GLFW;
 
+import java.awt.*;
+
 public abstract class MinigameScreen extends Screen implements Minigame {
 
     protected static final float WIDTH = 1920;
@@ -30,6 +33,7 @@ public abstract class MinigameScreen extends Screen implements Minigame {
 
     private final Screen parent;
 
+    protected final Player localPlayer;
     protected final Player target;
 
     //protected final Vector2f handPosO = new Vector2f();
@@ -42,38 +46,36 @@ public abstract class MinigameScreen extends Screen implements Minigame {
     protected boolean isClicking;
     protected boolean stoppedClicking;
 
-    protected MinigameScreen(Component title, Screen parent, Player target) {
+    protected final RenderableText hintText = new RenderableText().alignment(RenderableText.TextAlignment.CENTER_XY)
+            .offset(WIDTH / 2, 128.5f, 0).scale(3, 3, 1);
+    protected final RenderableText exitText = new RenderableText().alignment(RenderableText.TextAlignment.CENTER_X)
+            .offset(WIDTH / 2, 985, 0).scale(3, 3, 1)
+            .component(Component.translatable("casualties_cubed.gui.minigame_exit")).color(Color.LIGHT_GRAY.getRGB());
+
+    protected MinigameScreen(Component title, Screen parent, Player target, Component hint) {
         super(title);
         this.parent = parent;
+        this.localPlayer = Minecraft.getInstance().player;
         this.target = target;
+        hintText.component(hint, 300);
+
+        if (parent instanceof HealthScreen hp) {
+            hp.BGmode = true;
+        }
+
+        updateHandSprite();
 
         if (ClientConfig.NO_MINIGAME_CURSOR.get())
             GLFW.glfwSetInputMode(Minecraft.getInstance().getWindow().getWindow(), GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_HIDDEN);
     }
 
     @Override
-    protected void init() {
-        if (parent instanceof HealthScreen hp) {
-            hp.BGmode = true;
+    public void tick() {
+        if (target.isDeadOrDying()) {
+            onClose();
+            return;
         }
 
-        updateHandSprite();
-    }
-
-    @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        PoseStack stack = graphics.pose();
-        stack.pushPose();
-        stack.translate(0, 0, -200);
-        parent.render(graphics, mouseX, mouseY, partialTick);
-        stack.popPose();
-
-        super.render(graphics, mouseX, mouseY, partialTick);
-        graphics.fill(0, 0, width, height, 0x88000000);
-    }
-
-    @Override
-    public void tick() {
         parent.tick();
 
         updateHandSprite();
@@ -87,8 +89,8 @@ public abstract class MinigameScreen extends Screen implements Minigame {
     }
 
     protected void updateHandSprite() {
-        Limb hand = Limb.handFromArm(minecraft.player.getMainArm());
-        if (PlayerHealthData.of(minecraft.player).map(data -> data.isAmputated(hand)).orElse(false)) {
+        Limb hand = Limb.handFromArm(localPlayer.getMainArm());
+        if (PlayerHealthData.of(localPlayer).map(data -> data.isAmputated(hand)).orElse(false)) {
             spriteType = SpriteType.GONE;
         } else spriteType = SpriteType.NORMAL;
     }
@@ -107,7 +109,7 @@ public abstract class MinigameScreen extends Screen implements Minigame {
         float consciousness = PlayerHealthData.of(target).map(PlayerHealthData::consciousness).orElse(0f);
         float f = 75;
         float ff = 0.25f;
-        float fff = 4 + PlayerHealthData.of(minecraft.player).map(data -> data.skills.skillAbove10(Stat.STR)).orElse(0f) * 0.3f;
+        float fff = 4 + PlayerHealthData.of(localPlayer).map(data -> data.skills.skillAbove10(Stat.STR)).orElse(0f) * 0.3f;
         float ffff = 1.5f;
         ff *= consciousness * 0.01f;
         fff *= consciousness * 0.01f;
@@ -122,6 +124,30 @@ public abstract class MinigameScreen extends Screen implements Minigame {
     }
 
     protected abstract void updateMinigame();
+
+    @Override
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        PoseStack stack = graphics.pose();
+        stack.pushPose();
+        stack.translate(0, 0, -200);
+        parent.render(graphics, mouseX, mouseY, partialTick);
+        stack.popPose();
+
+        graphics.fill(0, 0, width, height, 0x88000000);
+        super.render(graphics, mouseX, mouseY, partialTick);
+
+        renderMinigame(graphics, mouseX, mouseY, partialTick);
+
+        stack.pushPose();
+        to1920x1080(stack);
+        hintText.render(graphics);
+        exitText.render(graphics);
+        stack.popPose();
+
+        renderHand(graphics, partialTick);
+    }
+
+    protected abstract void renderMinigame(GuiGraphics graphics, int mouseX, int mouseY, float partialTick);
 
     @Override
     public boolean mouseClicked(double pMouseX, double pMouseY, int pButton) {
@@ -164,7 +190,7 @@ public abstract class MinigameScreen extends Screen implements Minigame {
         PoseStack pose = graphics.pose();
         pose.pushPose();
 
-        boolean left = minecraft.player.getMainArm() == HumanoidArm.LEFT;
+        boolean left = localPlayer.getMainArm() == HumanoidArm.LEFT;
         Vector2f vec = Util.REUSABLE_2F.set(handPos); //handPosO.lerp(handPos, partialTick, Util.REUSABLE_2F);
         to1920x1080(pose);
         pose.translate(vec.x + WIDTH / 2f, -vec.y + HEIGHT / 2f, 0);

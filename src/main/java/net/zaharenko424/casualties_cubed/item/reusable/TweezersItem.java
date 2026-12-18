@@ -25,7 +25,7 @@ public class TweezersItem extends ItemWithDescription implements IMedicalMinigam
             if (data.getLimb(limb).shrapnel() == 0) return;
 
             DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
-                MinigameOpener.OpenShrapnelMinigame(target, limb);
+                MinigameOpener.OpenShrapnelMinigame(target, limb, hand);
             });
         });
     }

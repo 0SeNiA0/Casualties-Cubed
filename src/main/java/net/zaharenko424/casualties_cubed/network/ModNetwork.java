@@ -7,7 +7,6 @@ import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
-import net.zaharenko424.casualties_cubed.network.packet.*;
 
 import java.util.Optional;
 import java.util.function.BiConsumer;
@@ -55,11 +54,14 @@ public class ModNetwork {
         registerServerbound(ServerboundAdjustShrapnelPacket.class, ServerboundAdjustShrapnelPacket::encode,
                 ServerboundAdjustShrapnelPacket::new, ServerPacketHandler::handleAdjustShrapnel);
 
+        registerServerbound(ServerboundAdjustDislocationPacket.class, ServerboundAdjustDislocationPacket::encode,
+                ServerboundAdjustDislocationPacket::new, ServerPacketHandler::handleAdjustDislocation);
+
+        registerServerbound(ServerboundHitDislocatedBonePacket.class, ServerboundHitDislocatedBonePacket::encode,
+                ServerboundHitDislocatedBonePacket::new, ServerPacketHandler::handleHitDislocatedBone);
+
         registerServerbound(ServerboundCPRPacket.class, ServerboundCPRPacket::encode, ServerboundCPRPacket::new,
                 ServerPacketHandler::handleCPR);
-
-        registerServerbound(ServerboundDislocationTryPacket.class, ServerboundDislocationTryPacket::encode,
-                ServerboundDislocationTryPacket::new, ServerPacketHandler::handleDislocationFix);
 
         registerServerbound(ServerboundTransferFluidPacket.class, ServerboundTransferFluidPacket::encode,
                 ServerboundTransferFluidPacket::new, ServerPacketHandler::handleTransferFluid);

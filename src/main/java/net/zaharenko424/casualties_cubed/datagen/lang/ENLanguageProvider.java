@@ -258,14 +258,9 @@ public class ENLanguageProvider extends LanguageProvider {
         addGuiO("fluid_screen", "Press %1$s to transfer fluids");
         addGuiO("fluid_exchange", "Fluid Exchange");
         addGuiO("fluid_transfer", "Fluid Transfer");
-        addGuiO("syringe_instruction", "Push the syringe down to inject. Make sure to check the dosage.");
         addGuiO("minigame_exit", "Press ESC to Exit");
-        addGuiO("dislocation_instruction1", "Hit the bone into the correct spot to fix dislocation.");
-        addGuiO("shrapnel_instruction", "Slowly extract shrapnel from thie limb. Use tweezers to ignore the speed restriction");
         addGuiO("cpr_instruction1", "Preform chest compressions to the rythm of the timer.");
         addGuiO("cpr_instruction2", "Don't mess up.");
-        addGuiO("bandage_instruction1", "Click and drag the dressing around the limb to bandage.");
-        addGuiO("bandage_instruction2", " You dont have to use the entire bandage.");
         addGuiO("amputation_instruction", "Saw through the limb to complete the amputation.");
         addGuiO("minigame.bandage", "Bandage");
         addGuiO("minigame.cpr", "CPR");
@@ -281,6 +276,11 @@ public class ENLanguageProvider extends LanguageProvider {
         addGui("temp_unit.c", "%1$s°c");
         addGui("temp_unit.f", "%1$s°f");
         addGui("temp_unit.k", "%1$sk");
+        addGui("shrapnel_instruction", "Pull the shrapnel out slowly. Going too fast will hurt.\nUsing tweezers will bypass the speed limit.");
+        addGui("too_much_pain", "Too much pain!");
+        addGui("dislocation_instruction", "Hit the bone into the correct spot to fix dislocation.");
+        addGui("bandage_instruction", "Click and drag the dressing around the limb to bandage.\nYou dont have to use the entire bandage.");
+        addGui("syringe_instruction", "Push the syringe down to inject. Make sure to check the dosage.");
 
         addContainer("looting", "Looting %1$s");
 

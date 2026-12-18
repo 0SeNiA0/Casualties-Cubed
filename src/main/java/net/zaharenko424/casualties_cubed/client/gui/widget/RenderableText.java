@@ -41,8 +41,19 @@ public class RenderableText implements Renderable {
         return this;
     }
 
+    public RenderableText component(Component comp, int maxWidth) {
+        this.maxWidth = maxWidth;
+        text = font.split(comp, maxWidth);
+        return this;
+    }
+
     public RenderableText alignment(TextAlignment alignment) {
         this.alignment = alignment;
+        return this;
+    }
+
+    public RenderableText color(int color) {
+        this.color = color;
         return this;
     }
 
@@ -74,10 +85,19 @@ public class RenderableText implements Renderable {
                 i++;
             }
         }),
-        CENTER((graphics, renderableText) -> {
+        CENTER_X((graphics, renderableText) -> {
             int i = 0;
             for (FormattedCharSequence sequence : renderableText.text) {
                 graphics.drawString(renderableText.font, sequence, -renderableText.font.width(sequence) / 2f, i * renderableText.font.lineHeight, renderableText.color, renderableText.shadow);
+                i++;
+            }
+        }),
+        CENTER_XY((graphics, renderableText) -> {
+            Font font = renderableText.font;
+            int i = 0;
+            float startY = -(renderableText.text.size() * font.lineHeight) / 2f;
+            for (FormattedCharSequence sequence : renderableText.text) {
+                graphics.drawString(font, sequence, -font.width(sequence) / 2f, startY + i * renderableText.font.lineHeight, renderableText.color, renderableText.shadow);
                 i++;
             }
         }),

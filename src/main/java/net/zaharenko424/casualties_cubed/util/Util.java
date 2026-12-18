@@ -29,6 +29,8 @@ public class Util {
     public static final float TICK_TO_SEC = 1 / 20f;
     public static final float ML_TO_L = 1 / 1000f;
     public static final float CU_BLOOD_POINT_AS_L = 0.025f;
+    /// max 1.8L/m -> 0.018 1%; 0.018/60 L/s
+    public static final float CU_BLEED_POINT_L_PER_S = 0.018f / 60f;
 
     public static final DecimalFormat ONE_OPTIONAL = new DecimalFormat("0.#");
 

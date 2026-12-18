@@ -5,6 +5,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.zaharenko424.casualties_cubed.CasualtiesCubed;
 import net.zaharenko424.casualties_cubed.client.gui.StatusSprites;
@@ -35,7 +36,7 @@ public class SpecialUseButton extends ImageButton {
             if (stats.hasTourniquet()) {
                 ModNetwork.CHANNEL.sendToServer(new ServerboundMedicalActionPacket(target.getId(), limb, MedicalAction.REMOVE_TOURNIQUET));
             } else if (stats.shrapnel() > 0) {
-                Minecraft.getInstance().setScreen(new ShrapnelMinigameScreen(Minecraft.getInstance().screen, target, limb, false));
+                Minecraft.getInstance().setScreen(new ShrapnelMinigameScreen(Minecraft.getInstance().screen, target, limb, InteractionHand.MAIN_HAND));
             } else if (stats.hasSplint()) {
                 ModNetwork.CHANNEL.sendToServer(new ServerboundMedicalActionPacket(target.getId(), limb, MedicalAction.REMOVE_SPLINT));
             } else if (stats.dislocationTimer() > 0) {

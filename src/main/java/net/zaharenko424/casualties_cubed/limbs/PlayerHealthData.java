@@ -169,6 +169,10 @@ public class PlayerHealthData {
         return player.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).resolve();
     }
 
+    public static PlayerHealthData ofOrNull(Player player) {
+        return player.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).resolve().orElse(null);
+    }
+
     public static PlayerHealthData nonNullOf(Player player) {
         return player.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).orElseThrow(() -> new IllegalStateException("No health capability found for player " + player + " (This should never happen)"));
     }

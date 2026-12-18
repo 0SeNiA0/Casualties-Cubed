@@ -66,7 +66,7 @@ public class HealthInfoBoxWidget extends AbstractWidget {
     private final RenderableText heartRatePressureText = new RenderableText().scale(textScale, textScale, 1);
     private final RenderableText oxygenText = new RenderableText().scale(textScale, textScale, 1).alignment(RenderableText.TextAlignment.RIGHT);
 
-    private final RenderableText limbText = new RenderableText().scale(textScale, textScale, 1).alignment(RenderableText.TextAlignment.CENTER);
+    private final RenderableText limbText = new RenderableText().scale(textScale, textScale, 1).alignment(RenderableText.TextAlignment.CENTER_X);
     private final RenderableText muscleText = new RenderableText().scale(textScale, textScale, 1).alignment(RenderableText.TextAlignment.RIGHT);
     private final RenderableText skinText = new RenderableText().scale(textScale, textScale, 1).alignment(RenderableText.TextAlignment.RIGHT);
     private final RenderableText forceText = new RenderableText().scale(textScale, textScale, 1).alignment(RenderableText.TextAlignment.RIGHT);

@@ -8,13 +8,11 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.zaharenko424.casualties_cubed.CasualtiesCubed;
-import net.zaharenko424.casualties_cubed.PlayerHealthProvider;
 import net.zaharenko424.casualties_cubed.client.gui.WidgetHelper;
 import net.zaharenko424.casualties_cubed.client.gui.widget.RenderableImage;
 import net.zaharenko424.casualties_cubed.client.ticksounds.SyringeTickSound;
@@ -62,7 +60,7 @@ public class SyringeMinigameScreen extends MinigameScreen {
     }
 
     public SyringeMinigameScreen(Screen parent, Player target, ItemStack syringeStack, int bagSlot, Limb limb, InteractionHand usedHand) {
-        super(Component.translatable("casualties_cubed.gui.minigame.inject"), parent, target);
+        super(Component.translatable("casualties_cubed.gui.minigame.inject"), parent, target, Component.translatable("gui.casualties_cubed.syringe_instruction"));
         this.limb = limb;
         this.usedHand = usedHand;
         this.bagSlot = bagSlot;
@@ -78,12 +76,12 @@ public class SyringeMinigameScreen extends MinigameScreen {
     }
 
     protected void updateMinigame() {
-        if (!Minecraft.getInstance().player.getCapability(PlayerHealthProvider.PLAYER_HEALTH_DATA).map(PlayerHealthData::isConscious).orElse(true)) {
+        if (!PlayerHealthData.of(localPlayer).map(PlayerHealthData::isConscious).orElse(true)) {
             onClose();
             return;
         }
 
-        stack = Minecraft.getInstance().player.getItemInHand(usedHand);// Grab updated syringe stack or fail trying
+        stack = localPlayer.getItemInHand(usedHand);// Grab updated syringe stack or fail trying
 
         if (stack.getItem() instanceof IBag bag) {
             if (bagSlot == -1 || bagSlot >= bag.size()) {
@@ -122,7 +120,7 @@ public class SyringeMinigameScreen extends MinigameScreen {
                 float num = lastX - holdingOffset.x - handPos.x;
                 syringeRot.identity().rotateXYZ(0, 0, -num * 0.125f * Mth.DEG_TO_RAD);
                 if (Math.abs(num) > 80) {
-                    Minecraft.getInstance().player.playSound(SoundEvents.GLASS_BREAK, 1f, 1f);//TODO replace the sound
+                    localPlayer.playSound(SoundEvents.GLASS_BREAK, 1f, 1f);//TODO replace the sound
                     ModNetwork.CHANNEL.sendToServer(new ServerboundSyringeFailPacket(target.getId(), limb, usedHand));
                     onClose();
                     return;
@@ -130,7 +128,7 @@ public class SyringeMinigameScreen extends MinigameScreen {
 
                 if (!injected) {
                     injected = true;
-                    Minecraft.getInstance().player.playSound(ModSounds.SYRINGE_USE.get(), 1f, 1f);
+                    localPlayer.playSound(ModSounds.SYRINGE_USE.get(), 1f, 1f);
 
                     tickSound = new SyringeTickSound(ModSounds.SYRINGE_LOOP.get());
                     Minecraft.getInstance().getSoundManager().play(tickSound);
@@ -167,10 +165,7 @@ public class SyringeMinigameScreen extends MinigameScreen {
     }
 
     @Override
-    public void render(GuiGraphics pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
-        super.render(pGuiGraphics, pMouseX, pMouseY, pPartialTick);
-
-        // Draw syringe
+    public void renderMinigame(GuiGraphics pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
         PoseStack pose = pGuiGraphics.pose();
         pose.pushPose();
         to1920x1080(pose);
@@ -191,13 +186,8 @@ public class SyringeMinigameScreen extends MinigameScreen {
 
         pose.popPose();
 
-        renderHand(pGuiGraphics, pPartialTick);
-
-        WidgetHelper.drawCenteredComp(pGuiGraphics, font, Component.translatable("casualties_cubed.gui.syringe_instruction"), width / 2f, 15, -1, false);
-        WidgetHelper.drawCenteredComp(pGuiGraphics, font, Component.translatable("casualties_cubed.gui.minigame_exit"), this.width / 2f, height * 0.9f, FastColor.ARGB32.color(255, 192, 192, 192), false);
-
         pose.pushPose();
-        pose.translate(width / 3.5f, height / 7.25f, 0);
+        pose.translate(width / 3.5f, height / 5.5f, 0);
         pGuiGraphics.renderItem(lastStack, 0, 0);
 
         pose.translate(0, -10, 0);

@@ -2,8 +2,12 @@ package net.zaharenko424.casualties_cubed.limbs;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.player.Player;
 import net.zaharenko424.casualties_cubed.config.ServerConfig;
+import net.zaharenko424.casualties_cubed.registry.ModSounds;
 import net.zaharenko424.casualties_cubed.util.Util;
 
 public class LimbStatistics {
@@ -383,6 +387,25 @@ public class LimbStatistics {
         return muscleHealth * 0.01f * (dislocationTimer > 0 || boneHealTimer > 0 || hasSplint ? 0 : 1) * (amputated ? 0 : 1)
                 * Mth.clamp(1 - (Math.max(pain, data.averagePain()) - data.currentAdrenaline() * 0.5f) * 0.007f, 0, 1)
                 * data.bloodOxygen() * 0.01f;//+ strokeAffected?
+    }
+
+    public void breakBone(Player breaker, Player boneOf) {
+        RandomSource random = breaker.getRandom();
+        if (boneHealTimer() == 0) {
+            addSkinHealth(-33);
+            addBleedRate(Util.CU_BLEED_POINT_L_PER_S * random.nextFloat() * 20);
+            addPain(random.nextFloat() * 40 + 60);
+            data.adrenaline(data.adrenaline() + 80);
+            boneOf.level().playSound(null, boneOf, ModSounds.BROKEN_BONE.get(), SoundSource.PLAYERS, 1, 1);
+            boneHealTimer(100);
+            data.internalBleeding(data.internalBleeding() + Util.CUBloodPointsToL(limb == Limb.THORAX || limb == Limb.ABDOMEN || limb == Limb.HEAD ? 34 : 10));
+
+            if (limb == Limb.HEAD && random.nextFloat() < 0.2) {
+                data.disfigured(true);
+            }
+        } else {
+            boneHealTimer(100);
+        }
     }
 
     boolean sync() {
